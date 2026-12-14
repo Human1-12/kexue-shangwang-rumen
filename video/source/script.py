@@ -396,12 +396,13 @@ class A4Routes(Base):
         r = VGroup(icon("server-2", PURPLE, 1.6), B("中转机", size=36, color=PURPLE)).arrange(DOWN, buff=0.2)
         l = VGroup(VGroup(icon("server-2", INK, 1.6), emoji(FLAG["美"], 0.5)), B("落地机", size=36)).arrange(DOWN, buff=0.2)
         l[0][1].next_to(l[0][0], UR, buff=-0.15)
-        VGroup(r, l).arrange(RIGHT, buff=4).shift(UP * 0.6)
+        VGroup(r, l).arrange(RIGHT, buff=4).shift(UP * 1.25)
         ar = arr(r.get_right(), l.get_left(), MUTED)
         rr = tag("决定：快不快、稳不稳", PURPLE, 28).next_to(r, DOWN, buff=0.4)
         ll = tag("决定：出口国家、能否解锁", GREEN, 28).next_to(l, DOWN, buff=0.4)
         self.sfx("ding")
-        self.say("a4_06", FadeIn(r), FadeIn(l), GrowArrow(ar), FadeIn(rr), FadeIn(ll), at=1.6)
+        svc = Group(*[logo(n, 0.6) for n in ["netflix-icon", "openai-icon", "claude-icon"]]).arrange(RIGHT, buff=0.4).next_to(ll, DOWN, buff=0.3)
+        self.say("a4_06", FadeIn(r), FadeIn(l), GrowArrow(ar), FadeIn(rr), FadeIn(ll), LaggedStart(*[FadeIn(x, scale=0.6) for x in svc], lag_ratio=0.3), at=2.2)
         self.clear()
 
 
@@ -446,7 +447,7 @@ class A6Start(Base):
         self.chapter_card("06", "三步上手", PURPLE)
         self.header("06", "三步上手", PURPLE)
         steps = VGroup()
-        for i, (ic, t, s) in enumerate([("download", "下载客户端", "官方 GitHub"), ("clipboard-check", "导入订阅", "复制 → 粘贴"), ("power", "选节点 · 开开关", "延迟低的优先")]):
+        for i, (ic, t, s) in enumerate([("download", "下载客户端", "官方 GitHub · 外区商店"), ("clipboard-check", "导入订阅", "复制 → 粘贴"), ("power", "选节点 · 开开关", "延迟低的优先")]):
             c = card(3.9, 3.3)
             n = pill(str(i + 1), PURPLE, size=26).next_to(c.get_top(), DOWN, buff=0.25)
             ico = icon(ic, PURPLE, 1.0).next_to(n, DOWN, buff=0.25)
@@ -456,13 +457,13 @@ class A6Start(Base):
         steps.arrange(RIGHT, buff=0.6).shift(UP * 0.5)
         ars = VGroup(*[arr(steps[i].get_right(), steps[i + 1].get_left(), MUTED, sw=5, buff=0.05) for i in range(2)])
         self.say("a6_01", FadeIn(steps[0], shift=UP * 0.3))
-        apps = VGroup(*[T(s, size=26, color=INK) for s in ["电脑：Clash Verge Rev", "安卓：FlClash", "iPhone：小火箭"]]).arrange(DOWN, aligned_edge=LEFT, buff=0.08)
-        appc = card(apps.width + 0.5, apps.height + 0.4, "#F1ECFF", PURPLE).next_to(steps[0], RIGHT, buff=0.5)
+        apps = Group(*[Group(logo(lg, 0.55), T(s, size=28, color=INK)).arrange(RIGHT, buff=0.25) for lg, s in [("clashverge", "电脑：Clash Verge Rev"), ("flclash", "安卓：FlClash"), ("apple", "iPhone：小火箭（Shadowrocket）")]]).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
+        appc = card(apps.width + 0.6, apps.height + 0.5, "#F1ECFF", PURPLE).next_to(steps[0], RIGHT, buff=0.5)
         apps.move_to(appc)
-        self.say("a6_02", FadeIn(VGroup(appc, apps), shift=UP * 0.2))
+        self.say("a6_02", FadeIn(appc, shift=UP * 0.2), FadeIn(apps, shift=UP * 0.2))
         sw_bg = RoundedRectangle(corner_radius=0.25, width=1.1, height=0.5, stroke_width=0).set_fill("#C9D1DE", 1).next_to(steps[2], DOWN, buff=0.3)
         knob = Circle(radius=0.2, stroke_width=0).set_fill(WHITE, 1).move_to(sw_bg.get_left() + RIGHT * 0.27)
-        self.say("a6_03", FadeOut(VGroup(appc, apps)), GrowArrow(ars[0]), FadeIn(steps[1], shift=UP * 0.3), GrowArrow(ars[1]), FadeIn(steps[2], shift=UP * 0.3), FadeIn(sw_bg), FadeIn(knob), at=2.0,
+        self.say("a6_03", FadeOut(appc), FadeOut(apps), GrowArrow(ars[0]), FadeIn(steps[1], shift=UP * 0.3), GrowArrow(ars[1]), FadeIn(steps[2], shift=UP * 0.3), FadeIn(sw_bg), FadeIn(knob), at=2.0,
                  after=[knob.animate.move_to(sw_bg.get_right() + LEFT * 0.27), sw_bg.animate.set_fill(GREEN, 1)])
         self.clear()
 
