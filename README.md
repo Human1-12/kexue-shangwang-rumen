@@ -36,7 +36,7 @@ https://github.com/user-attachments/assets/bc122fe0-b946-43ee-8fc7-2b94846c9c0c
 | 2:35 | 第 3 节 · 机场、订阅和线路（直连 / 中转 / 专线） | [第 2 章](docs/02-机场是什么.md) |
 | 4:26 | 第 4 节 · 怎么选机场、三步上手 | [第 3 章](docs/03-怎么选机场.md) |
 
-https://github.com/user-attachments/assets/55a779d6-5eb4-45e1-8b4f-34fecbba1c1c
+https://github.com/user-attachments/assets/78154b19-42f9-4936-b52b-562a9e4f1bba
 
 [下载（720p）](video/看懂篇-原理和怎么选.mp4) · [高清版 1080p](video/高清版/看懂篇-1080p.mp4) · [字幕](video/看懂篇-原理和怎么选.srt)
 
@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/55a779d6-5eb4-45e1-8b4f-34fecbba1c1c
 
 用 NodeSeek 论坛网友真实分享的截图当例题：三家宽带的延迟和丢包怎么读 → 6 小时延迟曲线里“稳定”长什么样、偶尔的尖刺是怎么回事 → 回程路由里怎么认出 CN2（AS4809），顺带讲联通 9929、移动 CMIN2 → 客户端测速结果怎么看。
 
-https://github.com/user-attachments/assets/LZ_PLACEHOLDER
+https://github.com/user-attachments/assets/a60ccc24-729f-4738-b72b-48d8daf427f7
 
 [下载（720p）](video/3-看图例题-延迟丢包线路.mp4) · [高清版 1080p](video/高清版/看图例题-1080p.mp4) · [字幕](video/3-看图例题-延迟丢包线路.srt) · 图文：[第 10 章 看图例题](docs/10-看图例题.md)
 
