@@ -2,6 +2,7 @@
 
 - `narration.json`：全部配音稿，每段一个编号（e1=网络基础，a1–a9=概念部分，c5–c7=客户端实操，p01–p16=底层原理，i01–i17=苹果篇，g01–g17=安卓篇）。
 - `script3.py`：共用的画面样式和概念部分场景（A1Wall…A8End）；`ep1.py`：网络基础（E1Basics）；`series.py`：系列片头、各小节卡（SecA1–A4、SecB1–B4）、动手篇标题、三段客户端实操（C5Clash、C6V2rayN、C7Mobile）。
+- `examples.py`：看图例题篇（ExamplesVid），截图在 `shots/ex/`，来自 NodeSeek 网友公开帖子（出处见第 10 章），版权归原作者。
 - `principle.py`：底层原理篇（PrincipleVid：服务器、虚拟机、VPS，VPN / 机场 / 自建对比）。
 - `phone_ui.py`：手机界面画法（状态栏、列表行、开关、弹窗等）；`phone_ios.py`：苹果篇（PhoneIOS，小火箭界面按 App Store 官方截图和机场教程里的中文界面重画）；`phone_ng.py`：安卓篇（PhoneNG，v2rayNG 界面文字取自其 2.4.6 版源码的中文字符串）。视频里的订阅链接、机场和节点都是假的示例。
 - `durations.json`：各段配音（变速后）的时长 + 0.3 秒，画面按它对齐。

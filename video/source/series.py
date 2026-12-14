@@ -212,10 +212,10 @@ class PartB(Base):
 
 class NextPartB(Base):
     def construct(self):
-        c = card(9.4, 3.0)
-        lab = pill("下一个视频", PURPLE, size=30).next_to(c[1].get_top(), DOWN, buff=0.35)
-        tt = B("动手篇：电脑手机一步步装好", size=40)
-        row = Group(logo("clashverge", 1.0), tt).arrange(RIGHT, buff=0.35).next_to(lab, DOWN, buff=0.35)
+        c = card(9.6, 3.0)
+        lab = pill("下一个视频", ORANGE, size=30).next_to(c[1].get_top(), DOWN, buff=0.35)
+        tt = B("③ 看图例题：延迟、丢包、线路", size=40)
+        row = Group(img("search", 1.0), tt).arrange(RIGHT, buff=0.35).next_to(lab, DOWN, buff=0.35)
         g = Group(c, lab, row).shift(UP * 0.3)
         self.sfx("pop", -8)
         self.play(FadeIn(g, shift=UP * 0.4), run_time=0.5)
