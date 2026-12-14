@@ -34,8 +34,20 @@ def B(s, size=40, color=INK):
     return T(s, size=size, color=color, weight=BOLD)
 
 
+FL = os.path.join(HERE, "fluent")
+
+
 def icon(name, color=INK, h=1.0, sw=None):
+    if name == "server-2":
+        f = "server_purple" if color == PURPLE else "server"
+        return ImageMobject(os.path.join(FL, f + ".png")).set_height(h * 1.2)
+    if name == "user":
+        return ImageMobject(os.path.join(FL, "person.png")).set_height(h * 1.2)
+    if os.path.exists(os.path.join(FL, name + ".png")) and name != "cloud":
+        k = 1.0 if name == "device-desktop" else 1.3
+        return ImageMobject(os.path.join(FL, name + ".png")).set_height(h * k)
     src = open(os.path.join(HERE, "icons", name + ".svg")).read().replace("currentColor", color)
+    src = re.sub(r'<path stroke="none" d="M0 0h24v24H0z" fill="none"\s*/>', "", src)
     path = os.path.join(HERE, "icons", "_c_" + name + color.strip("#") + ".svg")
     open(path, "w").write(src)
     m = SVGMobject(path, height=h)
@@ -49,6 +61,8 @@ def logo(name, h=1.0):
 
 
 def emoji(code, h=0.6):
+    if os.path.exists(os.path.join(FL, "f_" + code + ".png")):
+        return ImageMobject(os.path.join(FL, "f_" + code + ".png")).set_height(h)
     return SVGMobject(os.path.join(HERE, "icons", "e_" + code + ".svg"), height=h)
 
 
@@ -58,13 +72,14 @@ FLAG = {"港": "1f1ed-1f1f0", "日": "1f1ef-1f1f5", "新": "1f1f8-1f1ec", "美":
 def node(name, label, color=INK, h=1.1, size=26, lc=None):
     i = icon(name, color, h)
     t = T(label, size=size, color=lc or INK).next_to(i, DOWN, buff=0.15)
-    return VGroup(i, t)
+    return Group(i, t)
 
 
-def card(w, h, color=WHITE, stroke="#D9DEE8", r=0.22):
-    c = RoundedRectangle(corner_radius=r, width=w, height=h, stroke_color=stroke, stroke_width=2)
+def card(w, h, color=WHITE, stroke="#E3E8F1", r=0.26):
+    c = RoundedRectangle(corner_radius=r, width=w, height=h, stroke_color=stroke, stroke_width=1.5)
     c.set_fill(color, 1)
-    return c
+    sh = VGroup(*[RoundedRectangle(corner_radius=r + k * 0.03, width=w + k * 0.06, height=h + k * 0.06, stroke_width=0).set_fill("#1F2A44", 0.035).move_to(c).shift(DOWN * (0.05 + k * 0.02)) for k in range(4)])
+    return VGroup(sh, c)
 
 
 def pill(s, color=BLUE, size=24, tc=WHITE):
@@ -122,7 +137,7 @@ class Base(Scene):
     chapter = None
 
     def setup(self):
-        self.bgdots = VGroup(*[Dot([x, y, 0], radius=0.014, color="#D5DBE6") for x in range(-8, 9) for y in range(-5, 5)])
+        self.bgdots = ImageMobject(os.path.join(FL, "bg.png")).set_height(config.frame_height).set_z_index(-100)
         self.add(self.bgdots)
 
     def sfx(self, name, gain=-6):
@@ -206,9 +221,9 @@ class Base(Scene):
 
 class A0Intro(Base):
     def construct(self):
-        t1 = B("翻墙入门", size=110, color=INK).shift(UP * 1.4)
+        t1 = B("科学上网入门", size=100, color=INK).shift(UP * 1.4)
         t2 = T("零基础 · 一次讲明白", size=44, color=MUTED).next_to(t1, DOWN, buff=0.3)
-        chips = VGroup(*[pill(s, c, size=30) for s, c in [("VPN", PURPLE), ("机场", BLUE), ("订阅", GREEN), ("中转", ORANGE), ("专线", RED)]]).arrange(RIGHT, buff=0.35).next_to(t2, DOWN, buff=0.6)
+        chips = Group(*[pill(s, c, size=30) for s, c in [("VPN", PURPLE), ("机场", BLUE), ("订阅", GREEN), ("中转", ORANGE), ("专线", RED)]]).arrange(RIGHT, buff=0.35).next_to(t2, DOWN, buff=0.6)
         self.sfx("pop")
         self.play(FadeIn(t1, scale=1.2), run_time=0.6)
         self.say("a0_01", FadeIn(t2, shift=UP * 0.2), LaggedStart(*[FadeIn(c, scale=0.6) for c in chips], lag_ratio=0.25), at=2.0)
@@ -252,13 +267,13 @@ class A2Proxy(Base):
         wall = brick_wall(4.0).shift(LEFT * 1.6 + DOWN * 0.2)
         srv = icon("server-2", INK, 1.3)
         fl = emoji(FLAG["日"], 0.45).next_to(srv, UR, buff=-0.15)
-        srvg = VGroup(srv, fl, T("国外服务器", size=26).next_to(srv, DOWN, buff=0.15)).shift(RIGHT * 1.9 + UP * 0.6)
+        srvg = Group(srv, fl, T("国外服务器", size=26).next_to(srv, DOWN, buff=0.15)).shift(RIGHT * 1.9 + UP * 0.6)
         yt = logo("youtube-icon", 0.8)
         site = Group(yt, T("网站", size=26).next_to(yt, DOWN, buff=0.15)).shift(RIGHT * 5.4 + DOWN * 0.3)
         self.add(phone, wall)
         self.say("a2_01", FadeIn(srvg, scale=0.7), FadeIn(site))
         lock = icon("lock", GREEN, 0.55)
-        pkg = VGroup(emoji("1f4e6", 0.55), lock.copy().scale(0.7)).arrange(RIGHT, buff=0.05).move_to(phone[0].get_right() + RIGHT * 0.5)
+        pkg = Group(emoji("1f4e6", 0.55), lock.copy().scale(0.7)).arrange(RIGHT, buff=0.05).move_to(phone[0].get_right() + RIGHT * 0.5)
         p1 = arr(phone[0].get_right(), srv.get_left(), GREEN)
         p2 = arr(srv.get_right(), yt.get_left(), GREEN)
         q = T("？？", size=40, color=BRICK, weight=BOLD).next_to(wall, UP, buff=0.1)
@@ -268,19 +283,19 @@ class A2Proxy(Base):
         self.clear(keep_header=True)
         old = card(5.2, 3.4)
         oldt = B("普通 VPN 协议", size=32).next_to(old.get_top(), DOWN, buff=0.3)
-        oldl = VGroup(*[T(s, size=28, color=MUTED) for s in ["OpenVPN", "WireGuard", "IPSec"]]).arrange(DOWN, buff=0.2).next_to(oldt, DOWN, buff=0.3)
+        oldl = Group(*[T(s, size=28, color=MUTED) for s in ["OpenVPN", "WireGuard", "IPSec"]]).arrange(DOWN, buff=0.2).next_to(oldt, DOWN, buff=0.3)
         oldx = tag("特征明显 · 一眼识别", RED).next_to(old.get_bottom(), UP, buff=0.25)
         newc = card(5.2, 3.4)
         newt = B("伪装型协议", size=32).next_to(newc.get_top(), DOWN, buff=0.3)
-        newl = VGroup(*[T(s, size=28, color=INK) for s in ["VLESS + REALITY", "Trojan", "Hysteria2"]]).arrange(DOWN, buff=0.2).next_to(newt, DOWN, buff=0.3)
+        newl = Group(*[T(s, size=28, color=INK) for s in ["VLESS + REALITY", "Trojan", "Hysteria2"]]).arrange(DOWN, buff=0.2).next_to(newt, DOWN, buff=0.3)
         newx = tag("像正常网页访问", GREEN).next_to(newc.get_bottom(), UP, buff=0.25)
-        L = VGroup(old, oldt, oldl, oldx).shift(LEFT * 3.2 + UP * 0.3)
-        R = VGroup(newc, newt, newl, newx).shift(RIGHT * 3.2 + UP * 0.3)
+        L = Group(old, oldt, oldl, oldx).shift(LEFT * 3.2 + UP * 0.3)
+        R = Group(newc, newt, newl, newx).shift(RIGHT * 3.2 + UP * 0.3)
         vs = B("VS", size=44, color=MUTED).shift(UP * 0.3)
         self.say("a2_03", FadeIn(L, shift=RIGHT * 0.4), FadeIn(vs), FadeIn(R, shift=LEFT * 0.4), at=1.4)
         self.clear(keep_header=True)
         warn = pill("免费 VPN / 加速器", RED, size=34).shift(UP * 2.0)
-        risks = VGroup(
+        risks = Group(
             node("eye", "后台监控", RED, h=1.1),
             node("fish-hook", "钓鱼盗号", RED, h=1.1),
             node("bug", "植入木马", RED, h=1.1),
@@ -300,13 +315,13 @@ class A3Airport(Base):
         plane = emoji("1f6eb", 1.6)
         self.say("a3_01", FadeIn(plane, scale=0.5))
         self.play(plane.animate.scale(0.45).to_corner(UR, buff=0.6), run_time=0.4)
-        cloud = icon("cloud", BLUE, 4.2, sw=5).shift(UP * 0.4 + LEFT * 2.6)
+        cloud = icon("cloud", BLUE, 3.4, sw=5).set_width(6.0).set_fill("#E6F0FF", 1).set_stroke(BLUE, 5).shift(UP * 0.4 + LEFT * 2.4)
         ct = B("某机场", size=28, color=BLUE).move_to(cloud.get_center() + UP * 0.9)
-        srvs = VGroup()
+        srvs = Group()
         for k in ["港", "日", "新", "美"]:
             s = icon("server-2", INK, 0.7)
             f = emoji(FLAG[k], 0.3).next_to(s, UR, buff=-0.1)
-            srvs.add(VGroup(s, f))
+            srvs.add(Group(s, f))
         srvs.arrange(RIGHT, buff=0.35).move_to(cloud.get_center() + DOWN * 0.25)
         self.say("a3_02", FadeIn(cloud), FadeIn(ct), LaggedStart(*[FadeIn(s, scale=0.4) for s in srvs], lag_ratio=0.3), at=2.2)
         link = pill("订阅链接", ORANGE, size=28).next_to(cloud, DOWN, buff=0.1)
@@ -318,15 +333,16 @@ class A3Airport(Base):
             f = emoji(FLAG[k], 0.32)
             n = T({"港": "香港 01", "日": "日本 02", "新": "新加坡 01", "美": "美国 03"}[k], size=24)
             m = T(f"{ms} ms", size=22, color=GREEN)
-            r = VGroup(f, n).arrange(RIGHT, buff=0.2)
-            row = VGroup(r, m)
+            r = Group(f, n).arrange(RIGHT, buff=0.2)
+            row = Group(r, m)
             m.move_to(r.get_center() + RIGHT * 2.6)
             rows.add(row)
         rows.arrange(DOWN, buff=0.35, aligned_edge=LEFT).next_to(bar, DOWN, buff=0.35).shift(LEFT * 0.4)
-        self.say("a3_03", FadeIn(link, scale=0.6), FadeIn(VGroup(win, bar, wt)), at=1.0,
+        self.say("a3_03", FadeIn(link, scale=0.6), FadeIn(Group(win, bar, wt)), at=1.0,
                  after=[link.animate.move_to(win.get_center()).scale(0.6).set_opacity(0), LaggedStart(*[FadeIn(r, shift=LEFT * 0.2) for r in rows], lag_ratio=0.2)])
         self.clear(keep_header=True)
-        users = VGroup(*[icon("user", MUTED if i != 5 else BLUE, 0.55) for i in range(12)]).arrange_in_grid(3, 4, buff=0.35).shift(LEFT * 4.6 + UP * 0.3)
+        users = Group(*[icon("user", MUTED if i != 5 else BLUE, 0.55) for i in range(12)]).arrange_in_grid(3, 4, buff=0.35).shift(LEFT * 4.6 + UP * 0.3)
+        ring = Circle(radius=0.36, color=BLUE, stroke_width=5).move_to(users[5])
         me = T("你", size=22, color=BLUE, weight=BOLD).next_to(users[5], DOWN, buff=0.02)
         nd = icon("server-2", INK, 1.2).shift(UP * 0.3)
         ndl = T("同一个节点", size=24).next_to(nd, DOWN, buff=0.15)
@@ -335,24 +351,24 @@ class A3Airport(Base):
         a = arr(nd.get_right(), yt.get_left(), GREEN)
         see = T("网站只看到：节点 IP", size=26, color=GREEN, weight=BOLD).next_to(a, UP, buff=0.2)
         qq = T("谁是谁？", size=30, color=MUTED).next_to(yt, DOWN, buff=0.3)
-        eye = VGroup(icon("eye", ORANGE, 0.6), T("但机场老板能看到流量信息", size=24, color=ORANGE)).arrange(RIGHT, buff=0.2).shift(DOWN * 1.9)
-        self.say("a3_04", LaggedStart(*[FadeIn(u) for u in users], lag_ratio=0.05), FadeIn(me), Create(lines), FadeIn(nd), FadeIn(ndl), at=1.6,
+        eye = Group(icon("eye", ORANGE, 0.6), T("但机场老板能看到流量信息", size=24, color=ORANGE)).arrange(RIGHT, buff=0.2).shift(DOWN * 1.9)
+        self.say("a3_04", LaggedStart(*[FadeIn(u) for u in users], lag_ratio=0.05), FadeIn(me), Create(ring), Create(lines), FadeIn(nd), FadeIn(ndl), at=1.6,
                  after=[GrowArrow(a), FadeIn(see), FadeIn(yt), FadeIn(qq), FadeIn(eye)])
         self.clear()
 
 
 class A4Routes(Base):
     def user(self, label, face):
-        m = icon("device-desktop", INK, 0.95)
-        e = emoji(face, 0.42).move_to(m.get_center() + UP * 0.08)
-        t = T(label, size=22).next_to(m, DOWN, buff=0.08)
-        return VGroup(m, e, t)
+        m = icon("device-desktop", INK, 0.8)
+        e = emoji(face, 0.4).move_to(m.get_corner(UR) + LEFT * 0.02 + DOWN * 0.02)
+        t = T(label, size=20).next_to(m, DOWN, buff=0.04)
+        return Group(m, e, t)
 
     def construct(self):
         self.chapter_card("04", "直连 · 中转 · 专线", ORANGE)
         hdr = self.header("04", "同样是香港节点，为什么差这么多？", ORANGE)
         wall = brick_wall(4.6).shift(RIGHT * 1.6 + DOWN * 0.1)
-        hk = VGroup(icon("server-2", INK, 1.3), emoji(FLAG["港"], 0.4)).shift(RIGHT * 5.4 + DOWN * 0.1)
+        hk = Group(icon("server-2", INK, 1.3), emoji(FLAG["港"], 0.4)).shift(RIGHT * 5.4 + DOWN * 0.1)
         hk[1].next_to(hk[0], UR, buff=-0.12)
         hkl = T("香港落地机", size=24).next_to(hk, DOWN, buff=0.12)
         u1 = self.user("电信用户", "1f600").shift(LEFT * 5.6 + UP * 1.3)
@@ -363,15 +379,15 @@ class A4Routes(Base):
         a2 = arr(u2[0].get_right(), hk.get_left() + DOWN * 0.2, GREEN)
         t1 = tag("144P 卡", RED).move_to(a1.point_from_proportion(0.3) + UP * 0.35)
         t2 = tag("4K 秒开", GREEN).move_to(a2.point_from_proportion(0.3) + DOWN * 0.35)
-        angry = emoji("1f621", 0.42).move_to(u1[1])
+        angry = emoji("1f621", 0.4).move_to(u1[1])
         self.sfx("whoosh", -10)
-        err = VGroup(xmark(s=0.6), T("IP 被封", size=24, color=RED, weight=BOLD)).arrange(RIGHT, buff=0.15).move_to(wall.get_center() + UP * 2.6)
-        self.say("a4_02", FadeIn(st), GrowArrow(a1), GrowArrow(a2), FadeIn(t1), FadeIn(t2), Transform(u1[1], angry), at=1.6,
+        err = Group(xmark(s=0.6), T("IP 被封", size=24, color=RED, weight=BOLD)).arrange(RIGHT, buff=0.15).move_to(wall.get_center() + UP * 2.6)
+        self.say("a4_02", FadeIn(st), GrowArrow(a1), GrowArrow(a2), FadeIn(t1), FadeIn(t2), FadeOut(u1[1]), FadeIn(angry), at=1.6,
                  after=[FadeIn(err, scale=1.5), Flash(wall.get_center(), color=RED, flash_radius=1.2)])
-        self.play(FadeOut(VGroup(a1, a2, t1, t2, err)), run_time=0.4)
+        self.play(FadeOut(Group(a1, a2, t1, t2, err)), run_time=0.4)
         u3 = self.user("移动用户", "1f600").shift(LEFT * 5.6 + DOWN * 0.05)
-        happy = emoji("1f600", 0.42).move_to(u1[1])
-        relay = VGroup(icon("server-2", PURPLE, 1.3), T("BGP 中转机", size=24, color=PURPLE, weight=BOLD)).arrange(DOWN, buff=0.12).shift(LEFT * 1.5 + DOWN * 0.1)
+        happy = emoji("1f600", 0.4).move_to(u1[1])
+        relay = Group(icon("server-2", PURPLE, 1.3), T("BGP 中转机", size=24, color=PURPLE, weight=BOLD)).arrange(DOWN, buff=0.12).shift(LEFT * 1.5 + DOWN * 0.1)
         st2 = pill("中转", PURPLE, size=26).move_to(st)
         b1 = arr(u1[0].get_right(), relay[0].get_left() + UP * 0.2, GREEN, sw=6)
         b2 = arr(u3[0].get_right(), relay[0].get_left(), GREEN, sw=6)
@@ -379,9 +395,9 @@ class A4Routes(Base):
         b4 = arr(relay[0].get_right(), hk.get_left(), GREEN, sw=7)
         dom = T("国内骨干网", size=22, color=GREEN).next_to(relay, UP, buff=0.25)
         self.sfx("pop")
-        self.say("a4_03", Transform(st, st2), FadeIn(relay, scale=0.6), FadeIn(u3), FadeIn(dom), Transform(u1[1], happy), at=1.4,
+        self.say("a4_03", Transform(st, st2), FadeIn(relay, scale=0.6), FadeIn(u3), FadeIn(dom), FadeOut(angry), FadeIn(happy), at=1.4,
                  after=[GrowArrow(b1), GrowArrow(b2), GrowArrow(b3), GrowArrow(b4)])
-        warn = VGroup(icon("alert-triangle" if os.path.exists(os.path.join(HERE, "icons", "alert-triangle.svg")) else "bug", ORANGE, 0.5), T("公网过墙，仍可能被干扰", size=24, color=ORANGE, weight=BOLD)).arrange(RIGHT, buff=0.15).next_to(wall, UP, buff=0.1)
+        warn = Group(icon("alert-triangle" if os.path.exists(os.path.join(HERE, "icons", "alert-triangle.svg")) else "bug", ORANGE, 0.5), T("公网过墙，仍可能被干扰", size=24, color=ORANGE, weight=BOLD)).arrange(RIGHT, buff=0.15).next_to(wall, UP, buff=0.1)
         self.say("a4_04", b4.animate.set_color(ORANGE), FadeIn(warn, shift=DOWN * 0.2), Wiggle(b4), at=1.2)
         st3 = pill("专线 IPLC / IEPL", BLUE, size=26).move_to(st, aligned_edge=LEFT)
         bridge = ArcBetweenPoints(relay[0].get_right() + UP * 0.2, hk.get_left() + UP * 0.2, angle=-PI / 2.2, color=BLUE, stroke_width=14)
@@ -391,12 +407,12 @@ class A4Routes(Base):
         gui = B("贵", size=130, color=RED).move_to(RIGHT * 3.5 + DOWN * 1.55).set_z_index(30)
         gbg = Circle(radius=0.85, stroke_width=0).set_fill(WHITE, 0.9).move_to(gui).set_z_index(29)
         self.say("a4_05", Transform(st, st3), FadeOut(warn), FadeOut(b4), Create(bridge), FadeIn(bl), at=1.6,
-                 after=[FadeIn(VGroup(gbg, gui), scale=2.5)])
+                 after=[FadeIn(Group(gbg, gui), scale=2.5)])
         self.clear()
-        r = VGroup(icon("server-2", PURPLE, 1.6), B("中转机", size=36, color=PURPLE)).arrange(DOWN, buff=0.2)
-        l = VGroup(VGroup(icon("server-2", INK, 1.6), emoji(FLAG["美"], 0.5)), B("落地机", size=36)).arrange(DOWN, buff=0.2)
+        r = Group(icon("server-2", PURPLE, 1.6), B("中转机", size=36, color=PURPLE)).arrange(DOWN, buff=0.2)
+        l = Group(Group(icon("server-2", INK, 1.6), emoji(FLAG["美"], 0.5)), B("落地机", size=36)).arrange(DOWN, buff=0.2)
         l[0][1].next_to(l[0][0], UR, buff=-0.15)
-        VGroup(r, l).arrange(RIGHT, buff=4).shift(UP * 1.25)
+        Group(r, l).arrange(RIGHT, buff=4).shift(UP * 1.25)
         ar = arr(r.get_right(), l.get_left(), MUTED)
         rr = tag("决定：快不快、稳不稳", PURPLE, 28).next_to(r, DOWN, buff=0.4)
         ll = tag("决定：出口国家、能否解锁", GREEN, 28).next_to(l, DOWN, buff=0.4)
@@ -416,28 +432,28 @@ class A5Choose(Base):
         l1 = B("稳定", size=34).move_to(c1.get_center() + UP * 0.6)
         l2 = B("快", size=34).move_to(c2.get_center() + LEFT * 0.6 + DOWN * 0.3)
         l3 = B("便宜", size=34).move_to(c3.get_center() + RIGHT * 0.6 + DOWN * 0.3)
-        no = VGroup(xmark(s=0.6)).move_to(DOWN * 0.15)
-        V = VGroup(c1, c2, c3, l1, l2, l3, no).shift(DOWN * 0.1)
+        no = Group(xmark(s=0.6)).move_to(DOWN * 0.15)
+        V = Group(c1, c2, c3, l1, l2, l3, no).shift(DOWN * 0.1)
         self.say("a5_01", LaggedStart(FadeIn(c1, scale=0.5), FadeIn(c2, scale=0.5), FadeIn(c3, scale=0.5), lag_ratio=0.3), FadeIn(l1), FadeIn(l2), FadeIn(l3), at=1.6,
                  after=[FadeIn(no, scale=2)])
         self.play(V.animate.scale(0.6).to_edge(LEFT, buff=0.8), run_time=0.5)
-        rules = VGroup()
+        rules = Group()
         for s in ["只买月付，不买年付和“永久”", "先试用，再续费", "看运营了几年", "搜：机场名 + 跑路 / 晚高峰"]:
-            row = VGroup(check(), T(s, size=30)).arrange(RIGHT, buff=0.3)
+            row = Group(check(), T(s, size=30)).arrange(RIGHT, buff=0.3)
             c = card(6.6, 0.85)
             row.move_to(c).align_to(c, LEFT).shift(RIGHT * 0.3)
-            rules.add(VGroup(c, row))
+            rules.add(Group(c, row))
         rules.arrange(DOWN, buff=0.22).shift(RIGHT * 2.4 + UP * 0.1)
         self.say("a5_02", LaggedStart(*[FadeIn(r, shift=LEFT * 0.4) for r in rules], lag_ratio=0.6), at=4.0)
         self.clear(keep_header=True)
         br = card(8.6, 4.0).shift(UP * 0.3)
         bar = Rectangle(width=8.6, height=0.55, stroke_width=0).set_fill("#E9EDF5", 1).move_to(br.get_top() + DOWN * 0.275)
-        dots = VGroup(*[Dot(radius=0.07, color=c) for c in [RED, ORANGE, GREEN]]).arrange(RIGHT, buff=0.12).move_to(bar).align_to(bar, LEFT).shift(RIGHT * 0.3)
+        dots = Group(*[Dot(radius=0.07, color=c) for c in [RED, ORANGE, GREEN]]).arrange(RIGHT, buff=0.12).move_to(bar).align_to(bar, LEFT).shift(RIGHT * 0.3)
         url = T("教程第 3 章 · 机场名单与入口", size=22, color=MUTED).move_to(bar)
-        items = VGroup(*[VGroup(icon("plane-departure" if os.path.exists(os.path.join(HERE, "icons", "plane-departure.svg")) else "rocket", BLUE, 0.45), T(s, size=26)).arrange(RIGHT, buff=0.2) for s in ["机场 A · 中转 · 月付", "机场 B · 专线 · 月付", "机场 C · 直连 · 低价"]]).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to(br).shift(DOWN * 0.2 + LEFT * 1.2)
+        items = Group(*[Group(icon("plane-departure" if os.path.exists(os.path.join(HERE, "icons", "plane-departure.svg")) else "rocket", BLUE, 0.45), T(s, size=26)).arrange(RIGHT, buff=0.2) for s in ["机场 A · 中转 · 月付", "机场 B · 专线 · 月付", "机场 C · 直连 · 低价"]]).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to(br).shift(DOWN * 0.2 + LEFT * 1.2)
         pay = pill("国内可直接打开 · 支持支付宝", GREEN, size=24).next_to(br, UP, buff=-0.1).shift(RIGHT * 2.2 + UP * 0.25)
         aff = tag("推荐 ≠ 好用（很多带返利）", ORANGE, 26).next_to(br, DOWN, buff=0.25)
-        self.say("a5_03", FadeIn(VGroup(br, bar, dots, url)), LaggedStart(*[FadeIn(i, shift=RIGHT * 0.2) for i in items], lag_ratio=0.3), FadeIn(pay), at=2.0,
+        self.say("a5_03", FadeIn(Group(br, bar, dots, url)), LaggedStart(*[FadeIn(i, shift=RIGHT * 0.2) for i in items], lag_ratio=0.3), FadeIn(pay), at=2.0,
                  after=[FadeIn(aff, scale=1.1)])
         self.clear()
 
@@ -446,16 +462,16 @@ class A6Start(Base):
     def construct(self):
         self.chapter_card("06", "三步上手", PURPLE)
         self.header("06", "三步上手", PURPLE)
-        steps = VGroup()
+        steps = Group()
         for i, (ic, t, s) in enumerate([("download", "下载客户端", "官方 GitHub · 外区商店"), ("clipboard-check", "导入订阅", "复制 → 粘贴"), ("power", "选节点 · 开开关", "延迟低的优先")]):
             c = card(3.9, 3.3)
             n = pill(str(i + 1), PURPLE, size=26).next_to(c.get_top(), DOWN, buff=0.25)
             ico = icon(ic, PURPLE, 1.0).next_to(n, DOWN, buff=0.25)
             tt = B(t, size=30).next_to(ico, DOWN, buff=0.2)
             ss = T(s, size=22, color=MUTED).next_to(tt, DOWN, buff=0.1)
-            steps.add(VGroup(c, n, ico, tt, ss))
+            steps.add(Group(c, n, ico, tt, ss))
         steps.arrange(RIGHT, buff=0.6).shift(UP * 0.5)
-        ars = VGroup(*[arr(steps[i].get_right(), steps[i + 1].get_left(), MUTED, sw=5, buff=0.05) for i in range(2)])
+        ars = Group(*[arr(steps[i].get_right(), steps[i + 1].get_left(), MUTED, sw=5, buff=0.05) for i in range(2)])
         self.say("a6_01", FadeIn(steps[0], shift=UP * 0.3))
         apps = Group(*[Group(logo(lg, 0.55), T(s, size=28, color=INK)).arrange(RIGHT, buff=0.25) for lg, s in [("clashverge", "电脑：Clash Verge Rev"), ("flclash", "安卓：FlClash"), ("apple", "iPhone：小火箭（Shadowrocket）")]]).arrange(DOWN, aligned_edge=LEFT, buff=0.2)
         appc = card(apps.width + 0.6, apps.height + 0.5, "#F1ECFF", PURPLE).next_to(steps[0], RIGHT, buff=0.5)
@@ -475,22 +491,22 @@ class A7Safe(Base):
         tg = logo("telegram", 1.6)
         self.say("a7_01", FadeIn(tg, scale=0.5))
         self.play(tg.animate.scale(0.5).next_to(self.chapter, RIGHT, buff=0.4), run_time=0.4)
-        cards = VGroup()
+        cards = Group()
         for ic, t in [("message-circle-exclamation", "假客服私聊"), ("coin", "投资 / 刷单"), ("gift", "领空投"), ("download", "假中文版安装包")]:
             c = card(3.2, 2.6)
             i = icon(ic, RED, 0.9).move_to(c.get_center() + UP * 0.35)
             tt = B(t, size=26).next_to(i, DOWN, buff=0.25)
             st = pill("骗局", RED, size=20).move_to(c.get_corner(UR) + LEFT * 0.5 + DOWN * 0.3).rotate(-0.25)
-            cards.add(VGroup(c, i, tt, st))
+            cards.add(Group(c, i, tt, st))
         cards.arrange(RIGHT, buff=0.35).scale_to_fit_width(min(cards.width, 12.6)).move_to(UP * 0.4)
         self.sfx("thud", -10)
         self.say("a7_02", LaggedStart(*[FadeIn(c, scale=1.15) for c in cards], lag_ratio=0.35), at=3.0)
         self.play(FadeOut(cards), run_time=0.4)
-        five = VGroup(*[VGroup(card(2.2, 1.3, "#FFF1F0", RED), B(s, size=30)) for s in ["钱", "验证码", "助记词", "订阅链接", "账号密码"]])
+        five = Group(*[Group(card(2.2, 1.3, "#FFF1F0", RED), B(s, size=30)) for s in ["钱", "验证码", "助记词", "订阅链接", "账号密码"]])
         for f in five:
             f[1].move_to(f[0])
         five.arrange(RIGHT, buff=0.25).shift(UP * 0.5)
-        slash = VGroup(*[Line(f.get_corner(DL) + UR * 0.15, f.get_corner(UR) + DL * 0.15, color=RED, stroke_width=6) for f in five])
+        slash = Group(*[Line(f.get_corner(DL) + UR * 0.15, f.get_corner(UR) + DL * 0.15, color=RED, stroke_width=6) for f in five])
         no = B("陌生人一律不给", size=48, color=RED).next_to(five, DOWN, buff=0.6)
         self.sfx("ding")
         self.say("a7_03", LaggedStart(*[FadeIn(f, shift=UP * 0.2) for f in five], lag_ratio=0.2), at=2.2,
@@ -502,13 +518,13 @@ class A9Learn(Base):
     def construct(self):
         self.chapter_card("08", "新手学习路线", BLUE)
         self.header("08", "新手学习路线", BLUE)
-        path = VGroup()
+        path = Group()
         for i, (t, s, col) in enumerate([("看懂原理", "本视频 + 图文教程", BLUE), ("翻出去一次", "月付机场 + 客户端", GREEN), ("系统学习", "油管博主", ORANGE)]):
             c = Circle(radius=0.45, stroke_width=0).set_fill(col, 1)
             n = B(str(i + 1), size=36, color=WHITE).move_to(c)
             tt = B(t, size=30).next_to(c, DOWN, buff=0.2)
             ss = T(s, size=22, color=MUTED).next_to(tt, DOWN, buff=0.08)
-            path.add(VGroup(c, n, tt, ss))
+            path.add(Group(c, n, tt, ss))
         path.arrange(RIGHT, buff=2.6).shift(UP * 2.05)
         lines = VGroup(*[DashedLine(path[i][0].get_right(), path[i + 1][0].get_left(), color=MUTED, stroke_width=4) for i in range(2)])
         self.say("a9_01", FadeIn(path[0], scale=0.6), Create(lines[0]), FadeIn(path[1], scale=0.6), at=2.0)
