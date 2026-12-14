@@ -4,59 +4,37 @@
 
 在中国大陆，GitHub 通常可以直接打开，所以你现在就能看这份教程。
 
-## 系列讲解视频（8 集，按顺序看）
+## 讲解视频（两个，先看懂再动手）
 
-每集 1～2 分钟，前一集结尾会预告下一集，按顺序看最容易懂。都带中文字幕和背景音乐，点播放键就能直接看（国内能打开 GitHub 就能播放）。
+按内容分成两个视频，每个 5 分多钟，中间用“第 1 节、第 2 节……”分段。都带中文字幕和背景音乐，点播放键就能直接看（国内能打开 GitHub 就能播放）。
 
-### 第 1 集 · 网络基础：IP 是什么
+### 看懂篇 · 原理和怎么选（5 分 37 秒）
 
-IP 地址、域名和 DNS、内网和公网、数据包、国际出口。配套图文：[第 0 章](docs/00-网络基础.md) · [下载本集](video/第1集-网络基础IP是什么.mp4) · [字幕](video/第1集-网络基础IP是什么.srt)
+| 时间 | 小节 | 配套图文 |
+|---|---|---|
+| 0:08 | 第 1 节 · 网络基础：IP、域名、数据包 | [第 0 章](docs/00-网络基础.md) |
+| 1:35 | 第 2 节 · 墙怎么拦、代理和 VPN | [第 1 章](docs/01-基础概念.md) |
+| 2:36 | 第 3 节 · 机场、订阅和线路（直连 / 中转 / 专线） | [第 2 章](docs/02-机场是什么.md) |
+| 4:27 | 第 4 节 · 怎么选机场、三步上手 | [第 3 章](docs/03-怎么选机场.md) |
 
-https://github.com/user-attachments/assets/f484727f-e5d9-47a9-9e43-1bc637b1ce6b
+https://github.com/user-attachments/assets/KANDONG_ID
 
-### 第 2 集 · 墙和代理：为什么打不开
+[下载（720p）](video/看懂篇-原理和怎么选.mp4) · [高清版 1080p](video/高清版/看懂篇-1080p.mp4) · [字幕](video/看懂篇-原理和怎么选.srt)
 
-墙怎么拦、代理原理、普通 VPN 和免费 VPN 的坑。配套图文：[第 1 章](docs/01-基础概念.md) · [下载本集](video/第2集-墙和代理.mp4) · [字幕](video/第2集-墙和代理.srt)
+### 动手篇 · 装客户端和防骗（5 分 2 秒）
 
-https://github.com/user-attachments/assets/983b4f83-bf66-41dc-b8fd-8690f68d8040
+| 时间 | 小节 | 配套图文 |
+|---|---|---|
+| 0:02 | 第 1 节 · 电脑：Clash Verge Rev | [第 5 章 5.2](docs/05-导入订阅与切换节点.md#52-windows--macclash-verge-rev) |
+| 1:13 | 第 2 节 · 电脑：v2rayN | [第 5 章 5.3](docs/05-导入订阅与切换节点.md#53-windowsv2rayn) |
+| 2:21 | 第 3 节 · 手机：安卓 FlClash、iPhone 小火箭 | [第 5 章 5.4–5.5](docs/05-导入订阅与切换节点.md#54-安卓flclash--clash-meta-for-android--v2rayng) |
+| 3:37 | 第 4 节 · 防骗和新手学习路线 | [第 8 章](docs/08-安全与防骗.md) |
 
-### 第 3 集 · 机场、订阅和线路
+https://github.com/user-attachments/assets/DONGSHOU_ID
 
-机场和订阅链接、多人共用节点、直连 / 中转 / 专线。配套图文：[第 2 章](docs/02-机场是什么.md) · [下载本集](video/第3集-机场订阅和线路.mp4) · [字幕](video/第3集-机场订阅和线路.srt)
+[下载（720p）](video/动手篇-装客户端和防骗.mp4) · [高清版 1080p](video/高清版/动手篇-1080p.mp4) · [字幕](video/动手篇-装客户端和防骗.srt)
 
-https://github.com/user-attachments/assets/14f8d593-6a3b-4397-bcfa-8274d2a27807
-
-### 第 4 集 · 怎么选机场 · 三步上手
-
-不可能三角、新手四条、下载 → 导入 → 选节点。配套图文：[第 3 章](docs/03-怎么选机场.md) · [下载本集](video/第4集-怎么选机场三步上手.mp4) · [字幕](video/第4集-怎么选机场三步上手.srt)
-
-https://github.com/user-attachments/assets/37c09697-aed8-4b19-ac86-563f9c7911bd
-
-### 第 5 集 · 电脑：Clash Verge Rev
-
-该下哪个文件、导入订阅、规则模式、系统代理。配套图文：[第 5 章 5.2](docs/05-导入订阅与切换节点.md#52-windows--macclash-verge-rev) · [下载本集](video/第5集-电脑Clash-Verge-Rev.mp4) · [字幕](video/第5集-电脑Clash-Verge-Rev.srt)
-
-https://github.com/user-attachments/assets/4a214475-d82b-418d-bf53-bcf04b982cb0
-
-### 第 6 集 · 电脑：v2rayN
-
-便携版下载、订阅分组、测真连接延迟、绕过大陆。配套图文：[第 5 章 5.3](docs/05-导入订阅与切换节点.md#53-windowsv2rayn) · [下载本集](video/第6集-电脑v2rayN.mp4) · [字幕](video/第6集-电脑v2rayN.srt)
-
-https://github.com/user-attachments/assets/8ea21b52-3105-41b0-afd9-089bccf1e943
-
-### 第 7 集 · 手机：FlClash 和小火箭
-
-安卓装 FlClash；iPhone 外区 Apple ID 买小火箭、导入订阅。配套图文：[第 5 章 5.4–5.5](docs/05-导入订阅与切换节点.md#54-安卓flclash--clash-meta-for-android--v2rayng) · [下载本集](video/第7集-手机FlClash和小火箭.mp4) · [字幕](video/第7集-手机FlClash和小火箭.srt)
-
-https://github.com/user-attachments/assets/9a215118-2695-4d5d-86e9-7915f3ef34fd
-
-### 第 8 集 · 防骗和学习路线
-
-电报骗局、陌生人五不给、新手学习路线。配套图文：[第 8 章](docs/08-安全与防骗.md) · [下载本集](video/第8集-防骗和学习路线.mp4) · [字幕](video/第8集-防骗和学习路线.srt)
-
-https://github.com/user-attachments/assets/a8b8e263-fd5e-4689-b8ae-a4973f8dde65
-
-> 嫌慢可以调倍速：电脑上用 Chrome 或 Edge 看时，在视频上点右键或点右下角「⋮」通常能找到「播放速度」；也可以点每集的“下载”链接，用任何播放器倍速看。
+> 想跳到某一节：把进度条拖到上面表格里的时间。嫌慢可以调倍速：电脑上用 Chrome 或 Edge 看时，在视频上点右键或点右下角「⋮」通常能找到「播放速度」；也可以下载下来用任何播放器倍速看。首页播放的是压缩过的 720p，看不清软件界面上的小字时，下载高清版。
 
 视频源码在 [video/source](video/source)（Manim 制作，配音为 AI 合成）。
 

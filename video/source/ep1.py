@@ -121,7 +121,7 @@ class E1Basics(Base):
         self.play(LaggedStart(*[p.animate.move_to(wall.get_left() + LEFT * 0.35 + UP * (i - 1) * 0.6) for i, p in enumerate(pk2)], lag_ratio=0.2), run_time=1.0)
         self.sfx("thud", -10)
         self.play(Wiggle(wall), run_time=0.6)
-        nxt = Group(card(6.2, 1.2, "#FFF1F1", RED), B("下一集：墙是怎么拦的？", size=40, color=RED))
+        nxt = Group(card(6.2, 1.2, "#FFF1F1", RED), B("接下来：墙是怎么拦的？", size=40, color=RED))
         nxt[1].move_to(nxt[0])
         nxt.shift(UP * 2.3)
         self.play(FadeIn(nxt, shift=DOWN * 0.3), run_time=0.6)

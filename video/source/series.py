@@ -96,7 +96,7 @@ class SeriesOpen(Base):
             ang = PI / 2 + i * TAU / len(names)
             m.move_to(np.array([np.cos(ang) * 5.2, np.sin(ang) * 2.9, 0]))
         title = B("科学上网入门", size=96).shift(UP * 0.35)
-        sub = T("8 集 · 从零到会用", size=40, color=MUTED).next_to(title, DOWN, buff=0.3)
+        sub = T("看懂篇 + 动手篇 · 从零到会用", size=40, color=MUTED).next_to(title, DOWN, buff=0.3)
         self.sfx("whoosh", -8)
         self.play(LaggedStart(*[FadeIn(m, scale=0.3) for m in ring], lag_ratio=0.08), FadeIn(title, scale=1.15), run_time=1.3)
         self.play(FadeIn(sub, shift=UP * 0.2), run_time=0.5)
@@ -117,7 +117,7 @@ class SeriesOpen(Base):
         cards = Group()
         for i, ((t, ic), col) in enumerate(zip(EPS, EPC)):
             cd = card(3.15, 2.3)
-            n = pill(f"第 {i + 1} 集", col, size=20).next_to(cd[1].get_top(), DOWN, buff=0.18)
+            n = pill(("看懂篇 " if i < 4 else "动手篇 ") + str(i % 4 + 1), BLUE if i < 4 else PURPLE, size=20).next_to(cd[1].get_top(), DOWN, buff=0.18)
             ico = ep_icon(ic, 0.85).next_to(n, DOWN, buff=0.15)
             tt = T(t, size=19, color=INK, weight=BOLD).next_to(ico, DOWN, buff=0.15)
             if tt.width > 2.9:
@@ -126,9 +126,9 @@ class SeriesOpen(Base):
         cards.arrange_in_grid(2, 4, buff=(0.3, 0.35)).shift(DOWN * 0.55)
         self.play(LaggedStart(*[FadeIn(x, shift=UP * 0.3) for x in cards], lag_ratio=0.08), run_time=1.2)
         self.wait(0.4)
-        box = SurroundingRectangle(cards[0], color=BLUE, stroke_width=7, buff=0.06, corner_radius=0.26)
+        box = SurroundingRectangle(Group(*cards[:4]), color=BLUE, stroke_width=7, buff=0.1, corner_radius=0.3)
         self.sfx("ding", -8)
-        self.play(Create(box), cards[0].animate.scale(1.06), run_time=0.6)
+        self.play(Create(box), run_time=0.6)
         self.wait(0.4)
         self.play(FadeOut(Group(cards, box, title)), run_time=0.4)
 
@@ -171,10 +171,57 @@ def make_next(n):
     return EpNext
 
 
-for _n in range(1, 9):
-    globals()[f"Ep{_n}Open"] = make_open(_n)
-for _n in range(2, 8):
-    globals()[f"Ep{_n}Next"] = make_next(_n)
+SECS = {"A": [0, 1, 2, 3], "B": [4, 5, 6, 7]}
+
+
+def make_sec(part, k):
+    class Sec(Base):
+        def construct(self):
+            i = SECS[part][k]
+            col = EPC[i]
+            bg = Rectangle(width=16, height=9.2, stroke_width=0).set_fill(col, 1)
+            num = B(f"第 {k + 1} 节", size=46, color=WHITE).set_opacity(0.85).shift(UP * 0.9)
+            ttl = B(EPS[i][0], size=68, color=WHITE).shift(DOWN * 0.2)
+            if ttl.width > 13:
+                ttl.set_width(13)
+            self.sfx("whoosh", -10)
+            self.play(FadeIn(bg, shift=LEFT * 2), FadeIn(num), FadeIn(ttl, shift=LEFT * 0.5), run_time=0.35)
+            self.wait(0.8)
+            self.play(FadeOut(VGroup(bg, num, ttl), shift=LEFT * 2), run_time=0.3)
+    Sec.__name__ = f"Sec{part}{k + 1}"
+    return Sec
+
+
+for _p in "AB":
+    for _k in range(4):
+        _c = make_sec(_p, _k)
+        _c.__module__ = __name__
+        globals()[_c.__name__] = _c
+
+
+class PartB(Base):
+    def construct(self):
+        t = B("动手篇", size=96, color=PURPLE).shift(UP * 0.6)
+        s2 = T("电脑、手机一步步装好", size=44, color=MUTED).next_to(t, DOWN, buff=0.3)
+        logos_ = Group(logo("clashverge", 0.9), logo("v2rayn", 0.9), logo("flclash", 0.9), logo("shadowrocket", 0.9)).arrange(RIGHT, buff=0.6).next_to(s2, DOWN, buff=0.6)
+        self.sfx("whoosh", -8)
+        self.play(FadeIn(t, scale=1.15), FadeIn(s2, shift=UP * 0.2), LaggedStart(*[FadeIn(x, scale=0.4) for x in logos_], lag_ratio=0.12), run_time=1.0)
+        self.wait(1.2)
+        self.play(FadeOut(Group(t, s2, logos_)), run_time=0.4)
+
+
+class NextPartB(Base):
+    def construct(self):
+        c = card(9.4, 3.0)
+        lab = pill("下一个视频", PURPLE, size=30).next_to(c[1].get_top(), DOWN, buff=0.35)
+        tt = B("动手篇：电脑手机一步步装好", size=40)
+        row = Group(logo("clashverge", 1.0), tt).arrange(RIGHT, buff=0.35).next_to(lab, DOWN, buff=0.35)
+        g = Group(c, lab, row).shift(UP * 0.3)
+        self.sfx("pop", -8)
+        self.play(FadeIn(g, shift=UP * 0.4), run_time=0.5)
+        self.wait(1.8)
+        self.play(FadeOut(g), run_time=0.4)
+
 
 CVW, CVH = 1862, 1200
 
