@@ -22,7 +22,7 @@
 
 服务器是什么 → 一台物理服务器怎么切成虚拟机 → 虚拟机就是 VPS（大厂叫云服务器、云主机）→ VPN、机场、自建原理相同，区别在谁搭、几人用、价格 → 新手找机场，免费 VPN 只当备用 → 实际使用：平时很稳，晚高峰偶尔几分钟 -1 属正常。
 
-https://github.com/user-attachments/assets/YL_PLACEHOLDER
+https://github.com/user-attachments/assets/bc122fe0-b946-43ee-8fc7-2b94846c9c0c
 
 [下载（720p）](video/1-底层原理-服务器和VPS.mp4) · [高清版 1080p](video/高清版/底层原理-1080p.mp4) · [字幕](video/1-底层原理-服务器和VPS.srt) · 图文：[第 1 章 1.0](docs/01-基础概念.md#10-先讲底层服务器虚拟机vps)
 
@@ -35,7 +35,7 @@ https://github.com/user-attachments/assets/YL_PLACEHOLDER
 | 2:35 | 第 3 节 · 机场、订阅和线路（直连 / 中转 / 专线） | [第 2 章](docs/02-机场是什么.md) |
 | 4:26 | 第 4 节 · 怎么选机场、三步上手 | [第 3 章](docs/03-怎么选机场.md) |
 
-https://github.com/user-attachments/assets/KD_PLACEHOLDER
+https://github.com/user-attachments/assets/55a779d6-5eb4-45e1-8b4f-34fecbba1c1c
 
 [下载（720p）](video/看懂篇-原理和怎么选.mp4) · [高清版 1080p](video/高清版/看懂篇-1080p.mp4) · [字幕](video/看懂篇-原理和怎么选.srt)
 
