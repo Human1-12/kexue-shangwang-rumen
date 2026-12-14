@@ -44,6 +44,10 @@ def icon(name, color=INK, h=1.0, sw=None):
     return m
 
 
+def logo(name, h=1.0):
+    return ImageMobject(os.path.join(HERE, "logos", name + ".png")).set_height(h)
+
+
 def emoji(code, h=0.6):
     return SVGMobject(os.path.join(HERE, "icons", "e_" + code + ".svg"), height=h)
 
@@ -216,11 +220,11 @@ class A1Wall(Base):
         self.chapter_card("01", "为什么打不开谷歌")
         self.header("01", "墙是什么")
         phone = node("device-mobile", "你的手机", INK, h=1.4).shift(LEFT * 5 + UP * 0.4)
-        yt = icon("brand-youtube", RED, 1.1)
-        gg = icon("brand-google", BLUE, 1.1)
-        sites = VGroup(yt, gg).arrange(RIGHT, buff=0.4)
+        yt = logo("youtube-icon", 0.85)
+        gg = logo("google-icon", 1.0)
+        sites = Group(yt, gg).arrange(RIGHT, buff=0.45)
         sl = T("国外网站", size=26).next_to(sites, DOWN, buff=0.15)
-        site = VGroup(sites, sl).shift(RIGHT * 5 + UP * 0.4)
+        site = Group(sites, sl).shift(RIGHT * 5 + UP * 0.4)
         self.say("a1_01", FadeIn(phone, shift=RIGHT * 0.3), FadeIn(site, shift=LEFT * 0.3))
         wall = brick_wall(4.0).shift(UP * 0.4)
         ex = T("国际出口", size=24, color=MUTED).next_to(wall, UP, buff=0.1)
@@ -236,7 +240,7 @@ class A1Wall(Base):
         self.play(Create(line), pkg.animate.move_to(wall.get_left() + LEFT * 0.4), run_time=0.9)
         self.sfx("thud", -4)
         self.play(FadeIn(x, scale=2), pkg.animate.shift(LEFT * 1.2).set_opacity(0.3), Wiggle(wall), run_time=0.6)
-        self.say("a1_03", FadeIn(spin), FadeIn(to), sites.animate.set_opacity(0.3), at=0.6, after=[Rotate(spin, -2 * PI)])
+        self.say("a1_03", FadeIn(spin), FadeIn(to), yt.animate.set_opacity(0.3), gg.animate.set_opacity(0.3), at=0.6, after=[Rotate(spin, -2 * PI)])
         self.clear()
 
 
@@ -249,8 +253,8 @@ class A2Proxy(Base):
         srv = icon("server-2", INK, 1.3)
         fl = emoji(FLAG["日"], 0.45).next_to(srv, UR, buff=-0.15)
         srvg = VGroup(srv, fl, T("国外服务器", size=26).next_to(srv, DOWN, buff=0.15)).shift(RIGHT * 1.9 + UP * 0.6)
-        yt = icon("brand-youtube", RED, 1.0)
-        site = VGroup(yt, T("网站", size=26).next_to(yt, DOWN, buff=0.15)).shift(RIGHT * 5.4 + DOWN * 0.3)
+        yt = logo("youtube-icon", 0.8)
+        site = Group(yt, T("网站", size=26).next_to(yt, DOWN, buff=0.15)).shift(RIGHT * 5.4 + DOWN * 0.3)
         self.add(phone, wall)
         self.say("a2_01", FadeIn(srvg, scale=0.7), FadeIn(site))
         lock = icon("lock", GREEN, 0.55)
@@ -309,7 +313,7 @@ class A3Airport(Base):
         win = card(4.4, 4.2).shift(RIGHT * 4.2 + UP * 0.2)
         bar = Rectangle(width=4.4, height=0.5, stroke_width=0).set_fill("#E9EDF5", 1).move_to(win.get_top() + DOWN * 0.25)
         wt = T("客户端", size=22, color=MUTED).move_to(bar)
-        rows = VGroup()
+        rows = Group()
         for k, ms in [("港", 42), ("日", 68), ("新", 75), ("美", 160)]:
             f = emoji(FLAG[k], 0.32)
             n = T({"港": "香港 01", "日": "日本 02", "新": "新加坡 01", "美": "美国 03"}[k], size=24)
@@ -326,7 +330,7 @@ class A3Airport(Base):
         me = T("你", size=22, color=BLUE, weight=BOLD).next_to(users[5], DOWN, buff=0.02)
         nd = icon("server-2", INK, 1.2).shift(UP * 0.3)
         ndl = T("同一个节点", size=24).next_to(nd, DOWN, buff=0.15)
-        yt = icon("brand-youtube", RED, 1.0).shift(RIGHT * 4.6 + UP * 0.3)
+        yt = logo("youtube-icon", 0.8).shift(RIGHT * 4.6 + UP * 0.3)
         lines = VGroup(*[Line(u.get_right(), nd.get_left(), color="#C9D1DE", stroke_width=2) for u in users])
         a = arr(nd.get_right(), yt.get_left(), GREEN)
         see = T("网站只看到：节点 IP", size=26, color=GREEN, weight=BOLD).next_to(a, UP, buff=0.2)
@@ -467,7 +471,7 @@ class A7Safe(Base):
     def construct(self):
         self.chapter_card("07", "翻出去之后：防骗", RED)
         self.header("07", "防骗", RED)
-        tg = icon("brand-telegram", BLUE, 1.6)
+        tg = logo("telegram", 1.6)
         self.say("a7_01", FadeIn(tg, scale=0.5))
         self.play(tg.animate.scale(0.5).next_to(self.chapter, RIGHT, buff=0.4), run_time=0.4)
         cards = VGroup()
@@ -507,12 +511,12 @@ class A9Learn(Base):
         path.arrange(RIGHT, buff=2.6).shift(UP * 2.05)
         lines = VGroup(*[DashedLine(path[i][0].get_right(), path[i + 1][0].get_left(), color=MUTED, stroke_width=4) for i in range(2)])
         self.say("a9_01", FadeIn(path[0], scale=0.6), Create(lines[0]), FadeIn(path[1], scale=0.6), at=2.0)
-        rows = VGroup()
+        rows = Group()
         for name, what, col in [("不良林", "机场科普 · 代理模式 · DNS 系列", RED), ("InfiCheesy", "零基础自建节点", BLUE), ("科技lion", "服务器维护与安全", GREEN), ("會功夫的韭菜", "电报骗局揭秘", ORANGE)]:
-            yt = icon("brand-youtube", RED, 0.5)
+            yt = logo("youtube-icon", 0.36)
             n = B(name, size=28, color=col)
             w = T(what, size=24, color=MUTED)
-            rows.add(VGroup(yt, n, w).arrange(RIGHT, buff=0.3))
+            rows.add(Group(yt, n, w).arrange(RIGHT, buff=0.3))
         rows.arrange(DOWN, buff=0.16, aligned_edge=LEFT).move_to(LEFT * 1.6 + DOWN * 0.8)
         bg = card(rows.width + 0.8, rows.height + 0.5).move_to(rows)
         self.say("a9_02", Create(lines[1]), FadeIn(path[2], scale=0.6), FadeIn(bg), LaggedStart(*[FadeIn(r, shift=RIGHT * 0.3) for r in rows], lag_ratio=0.5), at=4.0)
@@ -524,11 +528,11 @@ class A9Learn(Base):
 
 class A8End(Base):
     def construct(self):
-        gh = icon("brand-github", INK, 1.4).shift(UP * 2.3)
+        gh = logo("github-icon", 1.3).shift(UP * 2.3)
         t = B("完整图文教程", size=50).next_to(gh, DOWN, buff=0.3)
         url = pill("github.com/Human1-12/kexue-shangwang-rumen", INK, size=30).next_to(t, DOWN, buff=0.35)
         self.say("a8_01", FadeIn(gh, scale=0.5), FadeIn(t), FadeIn(url, shift=UP * 0.2), at=1.6)
-        yt = VGroup(icon("brand-youtube", RED, 0.6), T("进阶：油管 @bulianglin（不良林）", size=30)).arrange(RIGHT, buff=0.25).next_to(url, DOWN, buff=0.5)
+        yt = Group(logo("youtube-icon", 0.42), T("进阶：油管 @bulianglin（不良林）", size=30)).arrange(RIGHT, buff=0.25).next_to(url, DOWN, buff=0.5)
         law = T("请遵守当地法律 · 注意安全", size=26, color=ORANGE).next_to(yt, DOWN, buff=0.35)
         self.say("a8_02", FadeIn(yt), FadeIn(law))
         self.wait(1.2)

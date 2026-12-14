@@ -52,4 +52,4 @@
 
 文字内容采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 协议：可以自由转载、修改，但需注明出处并以相同协议分享。
 
-讲解视频中使用的图标素材：[Tabler Icons](https://tabler.io/icons)（MIT 协议）、[Twemoji](https://github.com/jdecked/twemoji)（图形采用 CC BY 4.0 协议，© Twitter, Inc 及其他贡献者）。背景音乐和音效为程序合成。
+讲解视频中使用的图标素材：[Tabler Icons](https://tabler.io/icons)（MIT 协议）、[SVG Logos](https://github.com/gilbarbara/logos)（品牌图标，CC0 协议；各商标归其所有者）、[Twemoji](https://github.com/jdecked/twemoji)（图形采用 CC BY 4.0 协议，© Twitter, Inc 及其他贡献者）。背景音乐和音效为程序合成。

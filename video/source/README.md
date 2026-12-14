@@ -2,6 +2,7 @@
 
 - `narration.json`：配音稿（32 段，每段一个编号）。
 - `script.py`：Manim 动画脚本，10 个场景，按 `durations.json`（各段配音时长 + 0.35 秒）对齐。
+- `logos/`：油管、谷歌、电报、GitHub 等品牌图标（SVG Logos，CC0），由 SVG 转成 PNG。
 - `icons/`：Tabler Icons（MIT）和 Twemoji（CC BY 4.0）图标。
 - `sfx/`：程序合成的音效；`bgm/make_bgm.py`：程序合成背景音乐（运行后生成 `bgm/bgm.wav`）。
 - `compose.sh`：按 Manim 输出的字幕时间点放置各段配音，混入音效和背景音乐（说话时自动压低），拼接成片。
