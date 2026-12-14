@@ -4,13 +4,15 @@
 
 在中国大陆，GitHub 通常可以直接打开，所以你现在就能看这份教程。
 
-## 先看 6 分钟讲解视频
+## 系列讲解视频（8 集，按顺序看）
 
-点下面的播放键就能直接看（国内能打开 GitHub 就能播放，带中文字幕）：
+每集 1～2 分钟，前一集结尾会预告下一集，按顺序看最容易懂。都带中文字幕和背景音乐，点播放键就能直接看（国内能打开 GitHub 就能播放）。
 
-https://github.com/user-attachments/assets/2aa8975d-2203-48ec-96c1-d651be471610
+<!-- EPISODES -->
 
-[▶ 科学上网入门讲解（约 6 分钟，带中文字幕和背景音乐，点这里可下载）](video/科学上网入门讲解.mp4)：墙是什么 → 代理原理与免费 VPN 的坑 → 机场与订阅 → **直连 / 中转 / 专线** → 怎么选机场 → 三步上手 → 防骗 → 新手学习路线。字幕文件：[科学上网入门讲解.srt](video/科学上网入门讲解.srt)。动画源码在 [video/source](video/source)（Manim 制作，配音为 AI 合成）。
+> 嫌慢可以调倍速：电脑上用 Chrome 或 Edge 看时，在视频上点右键或点右下角「⋮」通常能找到「播放速度」；也可以点每集的“下载”链接，用任何播放器倍速看。
+
+视频源码在 [video/source](video/source)（Manim 制作，配音为 AI 合成）。
 
 ## 适合谁
 
@@ -22,11 +24,12 @@ https://github.com/user-attachments/assets/2aa8975d-2203-48ec-96c1-d651be471610
 
 | 章节 | 内容 | 阅读时间 |
 |---|---|---|
+| [第 0 章 网络基础](docs/00-网络基础.md) | IP 地址、域名和 DNS、内网和公网、数据包（初中生也能看懂） | 5 分钟 |
 | [第 1 章 基础概念](docs/01-基础概念.md) | 墙是什么、VPN 和代理的区别、为什么普通 VPN 和免费 VPN 不能用 | 5 分钟 |
 | [第 2 章 机场是什么](docs/02-机场是什么.md) | 机场、节点、订阅链接；多人共用节点的好处；**直连、中转、专线、落地机、中转机** | 8 分钟 |
-| [第 3 章 怎么选机场](docs/03-怎么选机场.md) | 8 个检查项、“四不”原则、找机场的完整流程、机场名单与入口 | 5 分钟 |
-| [第 4 章 客户端怎么选](docs/04-客户端怎么选.md) | Windows / Mac / 安卓 / iPhone 推荐与安装 | 6 分钟 |
-| [第 5 章 导入订阅、切换节点](docs/05-导入订阅与切换节点.md) | 各客户端手把手操作 | 8 分钟 |
+| [第 3 章 怎么选机场](docs/03-怎么选机场.md) | 8 个检查项、“四不”原则、找机场的完整流程、常见机场名字（仅供参考） | 5 分钟 |
+| [第 4 章 客户端怎么选](docs/04-客户端怎么选.md) | Windows / Mac / 安卓 / iPhone 推荐与安装，该下哪个文件 | 6 分钟 |
+| [第 5 章 导入订阅、切换节点](docs/05-导入订阅与切换节点.md) | 各客户端手把手操作，带截图 | 8 分钟 |
 | [第 6 章 自建节点入门](docs/06-自建节点入门.md) | 机场 vs 自建、需要什么、大致流程 | 5 分钟 |
 | [第 7 章 常见问题](docs/07-常见问题.md) | 连不上、晚上卡、AI 提示地区不支持…… | 随查 |
 | [第 8 章 安全与防骗](docs/08-安全与防骗.md) | 法律风险、隐私、假机场、**Telegram 常见骗局** | 8 分钟 |
@@ -54,4 +57,4 @@ https://github.com/user-attachments/assets/2aa8975d-2203-48ec-96c1-d651be471610
 
 文字内容采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 协议：可以自由转载、修改，但需注明出处并以相同协议分享。
 
-讲解视频中使用的图标素材：[Fluent Emoji](https://github.com/microsoft/fluentui-emoji)（微软立体表情图标，MIT 协议）、[Tabler Icons](https://tabler.io/icons)（MIT 协议）、[SVG Logos](https://github.com/gilbarbara/logos)（品牌图标，CC0 协议）、Clash Verge Rev 和 FlClash 各自仓库里的应用图标（各商标与图标归其所有者，仅用于指认软件）、[Twemoji](https://github.com/jdecked/twemoji)（图形采用 CC BY 4.0 协议，© Twitter, Inc 及其他贡献者）。背景音乐和音效为程序合成。
+讲解视频和教程配图中的软件截图：Clash Verge Rev、FlClash 截图来自各自官方 GitHub 仓库，小火箭截图来自其 App Store 页面，版权归各自所有者，仅用于教学指认；v2rayN 为示意图。讲解视频中使用的图标素材：[Fluent Emoji](https://github.com/microsoft/fluentui-emoji)（微软立体表情图标，MIT 协议）、[Tabler Icons](https://tabler.io/icons)（MIT 协议）、[SVG Logos](https://github.com/gilbarbara/logos)（品牌图标，CC0 协议）、Clash Verge Rev 和 FlClash 各自仓库里的应用图标（各商标与图标归其所有者，仅用于指认软件）、[Twemoji](https://github.com/jdecked/twemoji)（图形采用 CC BY 4.0 协议，© Twitter, Inc 及其他贡献者）。背景音乐和音效为程序合成。

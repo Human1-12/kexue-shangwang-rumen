@@ -145,6 +145,8 @@ class Base(Scene):
 
     def header(self, num, title, color=BLUE):
         p = pill(num, color, size=24)
+        if os.environ.get("SERIES"):
+            p = RoundedRectangle(corner_radius=0.06, width=0.16, height=0.62, stroke_width=0).set_fill(color, 1)
         t = B(title, size=40)
         g = VGroup(p, t).arrange(RIGHT, buff=0.3).to_corner(UL, buff=0.45)
         self.play(FadeIn(p, shift=RIGHT * 0.3), Write(t), run_time=0.7)
@@ -152,6 +154,8 @@ class Base(Scene):
         return g
 
     def chapter_card(self, num, title, color=BLUE):
+        if os.environ.get("SERIES"):
+            num = ""
         bg = Rectangle(width=16, height=9.2, stroke_width=0).set_fill(color, 1)
         n = T(num, size=120, color=WHITE, weight=BOLD).set_opacity(0.25).shift(UP * 0.9)
         t = B(title, size=72, color=WHITE).shift(DOWN * 0.2)
@@ -172,31 +176,40 @@ class Base(Scene):
         lines.append(s)
         return lines
 
-    def say(self, sid, *anims, at=None, after=None):
+    def say(self, sid, *anims, at=None, after=None, after_at=None, seq=()):
         d = dur(sid)
         lines = self._wrap(NARR[sid])
         chunks = [lines[i:i + 2] for i in range(0, len(lines), 2)]
         total = sum(len("".join(c)) for c in chunks)
-        times = [d * len("".join(c)) / total for c in chunks]
+        ev, t0 = [], 0.0
+        for c in chunks:
+            ev.append((t0, 0, c))
+            t0 += d * len("".join(c)) / total
+        a = 0.0
+        if anims:
+            a = min(at if at else min(1.4, max(0.6, d * 0.3)), d * 0.55)
+            ev.append((0.0, 1, (anims, a)))
+        if after:
+            ta = after_at if after_at is not None else max(a + 0.15, d * 0.42)
+            ta = min(ta, d - 0.6)
+            ev.append((ta, 1, (after, min(1.0, d - ta - 0.1))))
+        for tq, aq in seq:
+            ev.append((min(tq, d - 0.5), 1, (aq, 0.6)))
+        ev.sort(key=lambda e: (e[0], e[1]))
         self.add_subcaption(NARR[sid], duration=d)
-        used = 0.0
-        first = True
-        for c, tt in zip(chunks, times):
-            self._show_sub(c)
-            if first and anims:
-                a = at if at else min(1.4, max(0.6, d * 0.3))
-                a = min(a, tt)
-                self.play(*anims, run_time=a)
-                used = a
-                first = False
-            rest = tt - used
-            if after and rest > 1.2 and c is chunks[-1]:
-                self.play(*after, run_time=min(1.0, rest - 0.2))
-                rest -= min(1.0, rest - 0.2)
-            if rest > 0:
-                self.wait(rest)
-            used = 0.0
-            first = False
+        t = 0.0
+        for tm, kind, x in ev:
+            if tm > t + 0.01:
+                self.wait(tm - t)
+                t = tm
+            if kind == 0:
+                self._show_sub(x)
+            else:
+                rt = max(0.3, x[1])
+                self.play(*x[0], run_time=rt)
+                t += rt
+        if d > t + 0.01:
+            self.wait(d - t)
 
     def _show_sub(self, lines):
         txt = VGroup(*[T(l, size=30, color=WHITE) for l in lines]).arrange(DOWN, buff=0.1)
@@ -283,7 +296,7 @@ class A2Proxy(Base):
         self.clear(keep_header=True)
         old = card(5.2, 3.4)
         oldt = B("普通 VPN 协议", size=32).next_to(old.get_top(), DOWN, buff=0.3)
-        oldl = Group(*[T(s, size=28, color=MUTED) for s in ["OpenVPN", "WireGuard", "IPSec"]]).arrange(DOWN, buff=0.2).next_to(oldt, DOWN, buff=0.3)
+        oldl = Group(*[T(s, size=28, color=MUTED) for s in ["OpenVPN", "L2TP / IPSec", "PPTP"]]).arrange(DOWN, buff=0.2).next_to(oldt, DOWN, buff=0.3)
         oldx = tag("特征明显 · 一眼识别", RED).next_to(old.get_bottom(), UP, buff=0.25)
         newc = card(5.2, 3.4)
         newt = B("伪装型协议", size=32).next_to(newc.get_top(), DOWN, buff=0.3)
@@ -351,7 +364,7 @@ class A3Airport(Base):
         a = arr(nd.get_right(), yt.get_left(), GREEN)
         see = T("网站只看到：节点 IP", size=26, color=GREEN, weight=BOLD).next_to(a, UP, buff=0.2)
         qq = T("谁是谁？", size=30, color=MUTED).next_to(yt, DOWN, buff=0.3)
-        eye = Group(icon("eye", ORANGE, 0.6), T("但机场老板能看到流量信息", size=24, color=ORANGE)).arrange(RIGHT, buff=0.2).shift(DOWN * 1.9)
+        eye = Group(icon("eye", ORANGE, 0.6), T("但机场老板能看到流量信息；运营商也知道你连了哪台服务器", size=24, color=ORANGE)).arrange(RIGHT, buff=0.2).shift(DOWN * 1.9)
         self.say("a3_04", LaggedStart(*[FadeIn(u) for u in users], lag_ratio=0.05), FadeIn(me), Create(ring), Create(lines), FadeIn(nd), FadeIn(ndl), at=1.6,
                  after=[GrowArrow(a), FadeIn(see), FadeIn(yt), FadeIn(qq), FadeIn(eye)])
         self.clear()
@@ -404,8 +417,8 @@ class A4Routes(Base):
         bl = T("专用线路 · 不走公网出口", size=24, color=BLUE, weight=BOLD).next_to(bridge, UP, buff=0.05)
         bl.set_y(max(bl.get_y(), wall.get_top()[1] + 0.3))
         bl.add_to_back(SurroundingRectangle(bl, buff=0.06, stroke_width=0).set_fill(BG, 0.95))
-        gui = B("贵", size=130, color=RED).move_to(RIGHT * 3.5 + DOWN * 1.55).set_z_index(30)
-        gbg = Circle(radius=0.85, stroke_width=0).set_fill(WHITE, 0.9).move_to(gui).set_z_index(29)
+        gui = B("贵", size=100, color=RED).move_to(hk.get_center() + DOWN * 2.0 + LEFT * 0.3).set_z_index(30)
+        gbg = Circle(radius=0.75, stroke_width=0).set_fill(WHITE, 0.9).move_to(gui).set_z_index(29)
         self.say("a4_05", Transform(st, st3), FadeOut(warn), FadeOut(b4), Create(bridge), FadeIn(bl), at=1.6,
                  after=[FadeIn(Group(gbg, gui), scale=2.5)])
         self.clear()
@@ -449,7 +462,7 @@ class A5Choose(Base):
         br = card(8.6, 4.0).shift(UP * 0.3)
         bar = Rectangle(width=8.6, height=0.55, stroke_width=0).set_fill("#E9EDF5", 1).move_to(br.get_top() + DOWN * 0.275)
         dots = Group(*[Dot(radius=0.07, color=c) for c in [RED, ORANGE, GREEN]]).arrange(RIGHT, buff=0.12).move_to(bar).align_to(bar, LEFT).shift(RIGHT * 0.3)
-        url = T("教程第 3 章 · 机场名单与入口", size=22, color=MUTED).move_to(bar)
+        url = T("教程第 3 章 · 常见机场名字（仅供参考）", size=22, color=MUTED).move_to(bar)
         items = Group(*[Group(icon("plane-departure" if os.path.exists(os.path.join(HERE, "icons", "plane-departure.svg")) else "rocket", BLUE, 0.45), T(s, size=26)).arrange(RIGHT, buff=0.2) for s in ["机场 A · 中转 · 月付", "机场 B · 专线 · 月付", "机场 C · 直连 · 低价"]]).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to(br).shift(DOWN * 0.2 + LEFT * 1.2)
         pay = pill("国内可直接打开 · 支持支付宝", GREEN, size=24).next_to(br, UP, buff=-0.1).shift(RIGHT * 2.2 + UP * 0.25)
         aff = tag("推荐 ≠ 好用（很多带返利）", ORANGE, 26).next_to(br, DOWN, buff=0.25)
@@ -519,7 +532,7 @@ class A9Learn(Base):
         self.chapter_card("08", "新手学习路线", BLUE)
         self.header("08", "新手学习路线", BLUE)
         path = Group()
-        for i, (t, s, col) in enumerate([("看懂原理", "本视频 + 图文教程", BLUE), ("翻出去一次", "月付机场 + 客户端", GREEN), ("系统学习", "油管博主", ORANGE)]):
+        for i, (t, s, col) in enumerate([("看懂原理", "本系列 + 图文教程", BLUE), ("翻出去一次", "月付机场 + 客户端", GREEN), ("系统学习", "油管博主", ORANGE)]):
             c = Circle(radius=0.45, stroke_width=0).set_fill(col, 1)
             n = B(str(i + 1), size=36, color=WHITE).move_to(c)
             tt = B(t, size=30).next_to(c, DOWN, buff=0.2)
