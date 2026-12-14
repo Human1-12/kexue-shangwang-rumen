@@ -8,7 +8,7 @@
 
 点下面的播放键就能直接看（国内能打开 GitHub 就能播放，带中文字幕）：
 
-https://github.com/user-attachments/assets/b9f80235-7636-483f-b2e4-85fdb071795b
+https://github.com/user-attachments/assets/2aa8975d-2203-48ec-96c1-d651be471610
 
 [▶ 科学上网入门讲解（约 6 分钟，带中文字幕和背景音乐，点这里可下载）](video/科学上网入门讲解.mp4)：墙是什么 → 代理原理与免费 VPN 的坑 → 机场与订阅 → **直连 / 中转 / 专线** → 怎么选机场 → 三步上手 → 防骗 → 新手学习路线。字幕文件：[科学上网入门讲解.srt](video/科学上网入门讲解.srt)。动画源码在 [video/source](video/source)（Manim 制作，配音为 AI 合成）。
 
