@@ -4,9 +4,9 @@
 
 在中国大陆，GitHub 通常可以直接打开，所以你现在就能看这份教程。
 
-## 讲解视频（两个，先看懂再动手）
+## 讲解视频（先看懂，再动手，最后跟着手机实操）
 
-按内容分成两个视频，每个 5 分多钟，中间用“第 1 节、第 2 节……”分段。都带中文字幕和背景音乐，点播放键就能直接看（国内能打开 GitHub 就能播放）。
+按内容分成四个视频：看懂篇、动手篇各 5 分多钟，前两个中间用“第 1 节、第 2 节……”分段；后两个是手机从头到尾的实操演示。都带中文字幕和背景音乐，点播放键就能直接看（国内能打开 GitHub 就能播放）。
 
 ### 看懂篇 · 原理和怎么选（5 分 37 秒）
 
@@ -27,12 +27,28 @@ https://github.com/user-attachments/assets/b8659f72-f2ab-48c1-9882-348d4a81ac9f
 |---|---|---|
 | 0:02 | 第 1 节 · 电脑：Clash Verge Rev | [第 5 章 5.2](docs/05-导入订阅与切换节点.md#52-windows--macclash-verge-rev) |
 | 1:13 | 第 2 节 · 电脑：v2rayN | [第 5 章 5.3](docs/05-导入订阅与切换节点.md#53-windowsv2rayn) |
-| 2:21 | 第 3 节 · 手机：安卓 FlClash、iPhone 小火箭 | [第 5 章 5.4–5.5](docs/05-导入订阅与切换节点.md#54-安卓flclash--clash-meta-for-android--v2rayng) |
+| 2:21 | 第 3 节 · 手机：安卓 FlClash、iPhone 小火箭 | [第 5 章 5.4–5.5](docs/05-导入订阅与切换节点.md#54-安卓v2rayng--flclash--clash-meta-for-android) |
 | 3:37 | 第 4 节 · 防骗和新手学习路线 | [第 8 章](docs/08-安全与防骗.md) |
 
 https://github.com/user-attachments/assets/5423e72a-ac44-4ada-bb59-c78f69d89251
 
 [下载（720p）](video/动手篇-装客户端和防骗.mp4) · [高清版 1080p](video/高清版/动手篇-1080p.mp4) · [字幕](video/动手篇-装客户端和防骗.srt)
+
+### 苹果篇 · iPhone 小火箭实操（3 分 10 秒）
+
+从下载讲起：外区 Apple ID 只在 App Store 登录 → 复制订阅链接 → 右上角“+”选 Subscribe 粘贴 → 连通性测试选节点 → 全局路由保持“配置” → 打开开关、允许 VPN 配置 → 设置里“延迟测试方法”“服务器订阅·打开时更新”怎么用 → 连不上怎么查。视频里的订阅链接是假的示例。
+
+https://github.com/user-attachments/assets/IOS_PLACEHOLDER
+
+[下载（720p）](video/苹果篇-小火箭实操.mp4) · [高清版 1080p](video/高清版/苹果篇-1080p.mp4) · [字幕](video/苹果篇-小火箭实操.srt) · 图文：[第 5 章 5.5](docs/05-导入订阅与切换节点.md#55-iphoneshadowrocket小火箭)
+
+### 安卓篇 · v2rayNG 实操（3 分 19 秒）
+
+从 GitHub 发布页下载 apk（选 arm64-v8a 或 universal）→ 复制“通用 / V2Ray 订阅”→ 侧边菜单“订阅分组”→“+”粘贴、对勾保存 → 右上角三个点“更新订阅”“测试真连接延迟” → 右下角圆形按钮连接 → 路由默认“绕过大陆”、自动更新、分应用代理、省电设置 → 连不上怎么查。视频里的订阅链接是假的示例。
+
+https://github.com/user-attachments/assets/NG_PLACEHOLDER
+
+[下载（720p）](video/安卓篇-v2rayNG实操.mp4) · [高清版 1080p](video/高清版/安卓篇-1080p.mp4) · [字幕](video/安卓篇-v2rayNG实操.srt) · 图文：[第 5 章 5.4](docs/05-导入订阅与切换节点.md#54-安卓v2rayng--flclash--clash-meta-for-android)
 
 > 想跳到某一节：把进度条拖到上面表格里的时间。嫌慢可以调倍速：电脑上用 Chrome 或 Edge 看时，在视频上点右键或点右下角「⋮」通常能找到「播放速度」；也可以下载下来用任何播放器倍速看。首页播放的是压缩过的 720p，看不清软件界面上的小字时，下载高清版。
 
