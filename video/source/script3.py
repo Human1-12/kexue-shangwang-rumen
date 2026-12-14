@@ -363,7 +363,7 @@ class A3Airport(Base):
         lines = VGroup(*[Line(u.get_right(), nd.get_left(), color="#C9D1DE", stroke_width=2) for u in users])
         a = arr(nd.get_right(), yt.get_left(), GREEN)
         see = T("网站只看到：节点 IP", size=26, color=GREEN, weight=BOLD).next_to(a, UP, buff=0.2)
-        qq = T("谁是谁？", size=30, color=MUTED).next_to(yt, DOWN, buff=0.3)
+        qq = T("分不清是谁", size=30, color=MUTED).next_to(yt, DOWN, buff=0.3)
         eye = Group(icon("eye", ORANGE, 0.6), T("但机场老板能看到流量信息；运营商也知道你连了哪台服务器", size=24, color=ORANGE)).arrange(RIGHT, buff=0.2).shift(DOWN * 1.9)
         self.say("a3_04", LaggedStart(*[FadeIn(u) for u in users], lag_ratio=0.05), FadeIn(me), Create(ring), Create(lines), FadeIn(nd), FadeIn(ndl), at=1.6,
                  after=[GrowArrow(a), FadeIn(see), FadeIn(yt), FadeIn(qq), FadeIn(eye)])
@@ -379,7 +379,7 @@ class A4Routes(Base):
 
     def construct(self):
         self.chapter_card("04", "直连 · 中转 · 专线", ORANGE)
-        hdr = self.header("04", "同样是香港节点，为什么差这么多？", ORANGE)
+        hdr = self.header("04", "同样是香港节点，差别在线路", ORANGE)
         wall = brick_wall(4.6).shift(RIGHT * 1.6 + DOWN * 0.1)
         hk = Group(icon("server-2", INK, 1.3), emoji(FLAG["港"], 0.4)).shift(RIGHT * 5.4 + DOWN * 0.1)
         hk[1].next_to(hk[0], UR, buff=-0.12)
