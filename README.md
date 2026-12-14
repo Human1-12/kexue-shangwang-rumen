@@ -38,7 +38,7 @@ https://github.com/user-attachments/assets/5423e72a-ac44-4ada-bb59-c78f69d89251
 
 从下载讲起：外区 Apple ID 只在 App Store 登录 → 复制订阅链接 → 右上角“+”选 Subscribe 粘贴 → 连通性测试选节点 → 全局路由保持“配置” → 打开开关、允许 VPN 配置 → 设置里“延迟测试方法”“服务器订阅·打开时更新”怎么用 → 连不上怎么查。视频里的订阅链接是假的示例。
 
-https://github.com/user-attachments/assets/IOS_PLACEHOLDER
+https://github.com/user-attachments/assets/9406455d-58d9-4feb-a46c-e72c1c8fcaf9
 
 [下载（720p）](video/苹果篇-小火箭实操.mp4) · [高清版 1080p](video/高清版/苹果篇-1080p.mp4) · [字幕](video/苹果篇-小火箭实操.srt) · 图文：[第 5 章 5.5](docs/05-导入订阅与切换节点.md#55-iphoneshadowrocket小火箭)
 
@@ -46,7 +46,7 @@ https://github.com/user-attachments/assets/IOS_PLACEHOLDER
 
 从 GitHub 发布页下载 apk（选 arm64-v8a 或 universal）→ 复制“通用 / V2Ray 订阅”→ 侧边菜单“订阅分组”→“+”粘贴、对勾保存 → 右上角三个点“更新订阅”“测试真连接延迟” → 右下角圆形按钮连接 → 路由默认“绕过大陆”、自动更新、分应用代理、省电设置 → 连不上怎么查。视频里的订阅链接是假的示例。
 
-https://github.com/user-attachments/assets/NG_PLACEHOLDER
+https://github.com/user-attachments/assets/84948867-0725-40eb-83ae-14f324a866d3
 
 [下载（720p）](video/安卓篇-v2rayNG实操.mp4) · [高清版 1080p](video/高清版/安卓篇-1080p.mp4) · [字幕](video/安卓篇-v2rayNG实操.srt) · 图文：[第 5 章 5.4](docs/05-导入订阅与切换节点.md#54-安卓v2rayng--flclash--clash-meta-for-android)
 
