@@ -17,7 +17,7 @@
 | 2:36 | 第 3 节 · 机场、订阅和线路（直连 / 中转 / 专线） | [第 2 章](docs/02-机场是什么.md) |
 | 4:27 | 第 4 节 · 怎么选机场、三步上手 | [第 3 章](docs/03-怎么选机场.md) |
 
-https://github.com/user-attachments/assets/KANDONG_ID
+https://github.com/user-attachments/assets/b8659f72-f2ab-48c1-9882-348d4a81ac9f
 
 [下载（720p）](video/看懂篇-原理和怎么选.mp4) · [高清版 1080p](video/高清版/看懂篇-1080p.mp4) · [字幕](video/看懂篇-原理和怎么选.srt)
 
@@ -30,7 +30,7 @@ https://github.com/user-attachments/assets/KANDONG_ID
 | 2:21 | 第 3 节 · 手机：安卓 FlClash、iPhone 小火箭 | [第 5 章 5.4–5.5](docs/05-导入订阅与切换节点.md#54-安卓flclash--clash-meta-for-android--v2rayng) |
 | 3:37 | 第 4 节 · 防骗和新手学习路线 | [第 8 章](docs/08-安全与防骗.md) |
 
-https://github.com/user-attachments/assets/DONGSHOU_ID
+https://github.com/user-attachments/assets/5423e72a-ac44-4ada-bb59-c78f69d89251
 
 [下载（720p）](video/动手篇-装客户端和防骗.mp4) · [高清版 1080p](video/高清版/动手篇-1080p.mp4) · [字幕](video/动手篇-装客户端和防骗.srt)
 
