@@ -68,7 +68,7 @@ class ExamplesVid(Base):
         ok = tag("曲线平 · 丢包 0% = 稳", GREEN, size=28).next_to(s2, DOWN, buff=0.3).set_x(0)
         self.say("x07", Create(top), at=1.2, after=[Create(topst), FadeIn(ok)])
         imb = shot("lat_bot.png", w=12.6).move_to(imt)
-        spikes = [hl(imb, W2, H2, (x - 14, 54, x + 14, 228), RED, 5) for x in (113, 881, 1198)]
+        spikes = [hl(imb, W2, H2, (x0, 54, x1, 228), RED, 5) for x0, x1 in ((99, 127), (856, 938), (1166, 1230))]
         lossst = hl(imb, W2, H2, (1146, 288, 1502, 316), RED, 5)
         self.say("x08", FadeOut(top), FadeOut(topst), FadeOut(ok), FadeOut(imt), FadeIn(imb), at=0.8,
                  after=[*[Create(x) for x in spikes], Create(lossst)])
@@ -79,6 +79,7 @@ class ExamplesVid(Base):
         # ---- example 3: route
         W3, H3 = 1094, 222
         h3 = ex_head("三", "看线路：有没有走 CN2", PURPLE)
+        h3.add(pill("选看 · 买 VPS 才用得上", MUTED, size=24).to_corner(UR, buff=0.5))
         im3 = shot("route_cn2.png", w=11.6).shift(UP * 1.55)
         s3 = src_tag("来源：NodeSeek 网友 kisska213dsaf，2026 年 6 月，NodeQuality 脚本").next_to(im3, DOWN, buff=0.1).align_to(im3, RIGHT)
         self.play(FadeIn(h3), run_time=0.4)
@@ -86,8 +87,8 @@ class ExamplesVid(Base):
         blue = hl(im3, W3, H3, (2, 30, 1092, 54), ORANGE, 5)
         asl = side_note(["地理路径：美国 → 上海 → 北京", "AS 号 = 这段路属于哪张网络的门牌号"], BLUE, w=7.8, size=28).next_to(s3, DOWN, buff=0.35).set_x(0)
         self.say("x11", Create(blue), at=1.0, after=[FadeIn(asl, shift=UP * 0.2)])
-        cn2 = hl(im3, W3, H3, (12, 98, 560, 120), GREEN, 6)
-        c163 = hl(im3, W3, H3, (12, 122, 560, 144), MUTED, 5)
+        cn2 = hl(im3, W3, H3, (12, 104, 560, 123), GREEN, 6)
+        c163 = hl(im3, W3, H3, (12, 128, 560, 147), MUTED, 5)
         tb = VGroup(
             VGroup(pill("AS4809 · 59.43.x", GREEN, size=26), T("电信 CN2 精品网：晚高峰不容易堵", size=28)).arrange(RIGHT, buff=0.3),
             VGroup(pill("AS4134 · 202.97.x", MUTED, size=26), T("电信 163 普通网：便宜，晚上容易堵", size=28)).arrange(RIGHT, buff=0.3),

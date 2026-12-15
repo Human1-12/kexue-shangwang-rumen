@@ -1,6 +1,6 @@
 from phone_ui import *
 
-PHONE_POS = RIGHT * 3.35 + UP * 0.38
+PHONE_POS = RIGHT * 3.45 + UP * 0.05
 FAKE = "https://sub.example.com/api/v1/client/subscribe?token=7f3a9c2e5b"
 FAKE_SHORT = "https://sub.example.com/api/v1/cl…"
 NODES = [("港", "香港 01", "86ms", GREEN), ("日", "日本 02", "112ms", GREEN), ("新", "新加坡 03", "148ms", ORANGE), ("美", "美国 04", "超时", RED), ("港", "香港 05", "95ms", GREEN)]
@@ -334,8 +334,9 @@ class PhoneIOS(PhoneBase):
         sub = T("从下载、导入订阅到连上，一步步演示", size=36, color=MUTED).next_to(t, DOWN, buff=0.3)
         a = Group(logo("shadowrocket", 1.3), T("+", size=60, color=MUTED), icon("link", BLUE, 1.0)).arrange(RIGHT, buff=0.5).next_to(sub, DOWN, buff=0.6)
         la = VGroup(T("小火箭", size=28, color=INK).next_to(a[0], DOWN, buff=0.2), T("订阅链接", size=28, color=INK).next_to(a[2], DOWN, buff=0.2))
+        shi = T("画面是按官方截图重画的示意图，以实际界面为准", size=24, color=MUTED).to_edge(UP, buff=0.45)
         self.sfx("whoosh", -8)
-        self.say("i01", FadeIn(t, scale=1.1), FadeIn(sub, shift=UP * 0.2), after=[FadeIn(a, shift=UP * 0.3), FadeIn(la)])
+        self.say("i01", FadeIn(t, scale=1.1), FadeIn(sub, shift=UP * 0.2), after=[FadeIn(a, shift=UP * 0.3), FadeIn(la), FadeIn(shi)])
         self.clear()
 
         # i02 Apple ID warning

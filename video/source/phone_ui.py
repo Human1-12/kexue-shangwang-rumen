@@ -12,7 +12,7 @@ NG_PRI = "#4F5BA8"
 class Scr:
     """A phone screen laid out in points (PW x PH), mapped onto a rect of width w."""
 
-    def __init__(self, w=3.1, bg=WHITE):
+    def __init__(self, w=3.4, bg=WHITE):
         self.w = w
         self.k = w / PW
         self.h = PH * self.k

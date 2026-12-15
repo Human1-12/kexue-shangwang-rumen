@@ -290,8 +290,9 @@ class PhoneNG(PhoneBase):
         sub = T("免费、开源、中文界面 · 从下载到连上一步步演示", size=34, color=MUTED).next_to(t, DOWN, buff=0.3)
         a = Group(logo("v2rayng", 1.4), T("+", size=60, color=MUTED), icon("link", BLUE, 1.0)).arrange(RIGHT, buff=0.5).next_to(sub, DOWN, buff=0.6)
         la = VGroup(T("v2rayNG", size=28).next_to(a[0], DOWN, buff=0.2), T("订阅链接（示例）", size=28).next_to(a[2], DOWN, buff=0.2))
+        shi = T("画面是按官方截图重画的示意图，以实际界面为准", size=24, color=MUTED).to_edge(UP, buff=0.45)
         self.sfx("whoosh", -8)
-        self.say("g01", FadeIn(t, scale=1.1), FadeIn(sub, shift=UP * 0.2), after=[FadeIn(a, shift=UP * 0.3), FadeIn(la)])
+        self.say("g01", FadeIn(t, scale=1.1), FadeIn(sub, shift=UP * 0.2), after=[FadeIn(a, shift=UP * 0.3), FadeIn(la), FadeIn(shi)])
         self.clear()
 
         # g02 GitHub release page
