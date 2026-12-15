@@ -8,6 +8,8 @@
 
 **先说结论**：VPN、机场、自建节点，背后都是境外机房里的服务器（大多是租来的 VPS，也叫云服务器），原理完全一样，区别只在谁来搭、几个人用、怎么收费。**新手要找的就是一个口碑好的机场**；免费 VPN 只在机场忘续费、临时出问题时，用来连出去把订阅续上。
 
+**从 ① 开始看。** 用电脑看 ①②③④；iPhone 看 ①②③⑤；安卓看 ①②③⑥，最后再看 ④ 的防骗部分。
+
 | 顺序 | 视频 | 看完你会 |
 |---|---|---|
 | ① | 底层原理：服务器、VPS 和三种用法（3 分 9 秒） | 知道服务器、VPS、云服务器是什么，知道自己该去找机场 |
@@ -25,7 +27,7 @@
 
 https://github.com/user-attachments/assets/bc122fe0-b946-43ee-8fc7-2b94846c9c0c
 
-[下载（720p）](video/1-底层原理-服务器和VPS.mp4) · [高清版 1080p](video/高清版/底层原理-1080p.mp4) · [字幕](video/1-底层原理-服务器和VPS.srt) · 图文：[第 1 章 1.0](docs/01-基础概念.md#10-先讲底层服务器虚拟机vps)
+[下载（720p）](video/底层原理-服务器和VPS.mp4) · [高清版 1080p](video/高清版/底层原理-1080p.mp4) · [字幕](video/底层原理-服务器和VPS.srt) · 图文：[第 1 章 1.0](docs/01-基础概念.md#10-先讲底层服务器虚拟机vps)
 
 ### ② 看懂篇 · IP、墙、机场和线路（5 分 36 秒）
 
@@ -46,7 +48,7 @@ https://github.com/user-attachments/assets/78154b19-42f9-4936-b52b-562a9e4f1bba
 
 https://github.com/user-attachments/assets/a60ccc24-729f-4738-b72b-48d8daf427f7
 
-[下载（720p）](video/3-看图例题-延迟丢包线路.mp4) · [高清版 1080p](video/高清版/看图例题-1080p.mp4) · [字幕](video/3-看图例题-延迟丢包线路.srt) · 图文：[第 10 章 看图例题](docs/10-看图例题.md)
+[下载（720p）](video/看图例题-延迟丢包线路.mp4) · [高清版 1080p](video/高清版/看图例题-1080p.mp4) · [字幕](video/看图例题-延迟丢包线路.srt) · 图文：[第 10 章 看图例题](docs/10-看图例题.md)
 
 ### ④ 动手篇 · 电脑装客户端和防骗（5 分 2 秒）
 
@@ -56,7 +58,7 @@ https://github.com/user-attachments/assets/a60ccc24-729f-4738-b72b-48d8daf427f7
 |---|---|---|
 | 0:02 | 第 1 节 · 电脑：Clash Verge Rev | [第 5 章 5.2](docs/05-导入订阅与切换节点.md#52-windows--macclash-verge-rev) |
 | 1:13 | 第 2 节 · 电脑：v2rayN | [第 5 章 5.3](docs/05-导入订阅与切换节点.md#53-windowsv2rayn) |
-| 2:21 | 第 3 节 · 手机：安卓 FlClash、iPhone 小火箭 | [第 5 章 5.4–5.5](docs/05-导入订阅与切换节点.md#54-安卓v2rayng--flclash--clash-meta-for-android) |
+| 2:21 | 第 3 节 · 手机速览：iPhone 小火箭、安卓 FlClash（备选）；完整演示看 ⑤⑥ | [第 5 章 5.4–5.5](docs/05-导入订阅与切换节点.md#54-安卓v2rayng--flclash--clash-meta-for-android) |
 | 3:37 | 第 4 节 · 防骗和新手学习路线 | [第 8 章](docs/08-安全与防骗.md) |
 
 https://github.com/user-attachments/assets/5423e72a-ac44-4ada-bb59-c78f69d89251
@@ -103,7 +105,7 @@ https://github.com/user-attachments/assets/84948867-0725-40eb-83ae-14f324a866d3
 | [第 7 章 常见问题](docs/07-常见问题.md) | 连不上、晚上卡、AI 提示地区不支持…… | 随查 |
 | [第 8 章 安全与防骗](docs/08-安全与防骗.md) | 法律风险、隐私、假机场、**Telegram 常见骗局** | 8 分钟 |
 | [第 9 章 YouTube 资源索引](docs/09-YouTube资源索引.md) | 新手学习路线；不良林等优质中文频道和视频，翻出去后继续学 | 随查 |
-| [第 10 章 看图例题](docs/10-看图例题.md) | 用网友真实截图学看延迟、丢包、稳定性和 CN2 / 9929 等线路 | 6 分钟 |
+| [第 10 章 看图例题](docs/10-看图例题.md) | 用网友真实截图学看延迟、丢包、稳定性和 CN2 / 9929 等线路（建议读完第 3 章就看） | 6 分钟 |
 
 ## 最快路线（只想马上用）
 
