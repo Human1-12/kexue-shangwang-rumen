@@ -25,7 +25,7 @@
 
 服务器是什么 → 一台物理服务器怎么切成虚拟机 → 虚拟机就是 VPS（大厂叫云服务器、云主机）→ VPN、机场、自建原理相同，区别在谁搭、几人用、价格 → 新手找机场，免费 VPN 只当备用 → 实际使用：平时很稳，晚高峰偶尔几分钟 -1 属正常。
 
-https://github.com/user-attachments/assets/bc122fe0-b946-43ee-8fc7-2b94846c9c0c
+https://github.com/user-attachments/assets/2e3314a9-b45d-4da8-83c2-4c62d82a6747
 
 [下载（720p）](video/底层原理-服务器和VPS.mp4) · [高清版 1080p](video/高清版/底层原理-1080p.mp4) · [字幕](video/底层原理-服务器和VPS.srt) · 图文：[第 1 章 1.0](docs/01-基础概念.md#10-先讲底层服务器虚拟机vps)
 
@@ -38,7 +38,7 @@ https://github.com/user-attachments/assets/bc122fe0-b946-43ee-8fc7-2b94846c9c0c
 | 2:38 | 第 3 节 · 机场、订阅和线路（直连 / 中转 / 专线） | [第 2 章](docs/02-机场是什么.md) |
 | 4:29 | 第 4 节 · 怎么选机场、三步上手 | [第 3 章](docs/03-怎么选机场.md) |
 
-https://github.com/user-attachments/assets/78154b19-42f9-4936-b52b-562a9e4f1bba
+https://github.com/user-attachments/assets/b86025cd-b3aa-4114-9c19-2435f4cf1bc4
 
 [下载（720p）](video/看懂篇-原理和怎么选.mp4) · [高清版 1080p](video/高清版/看懂篇-1080p.mp4) · [字幕](video/看懂篇-原理和怎么选.srt)
 
@@ -46,7 +46,7 @@ https://github.com/user-attachments/assets/78154b19-42f9-4936-b52b-562a9e4f1bba
 
 用 NodeSeek 论坛网友真实分享的截图当例题：三家宽带的延迟和丢包怎么读 → 6 小时延迟曲线里“稳定”长什么样、偶尔的尖刺是怎么回事 → 回程路由里怎么认出 CN2（AS4809），顺带讲联通 9929、移动 CMIN2 → 客户端测速结果怎么看。
 
-https://github.com/user-attachments/assets/a60ccc24-729f-4738-b72b-48d8daf427f7
+https://github.com/user-attachments/assets/135faed0-987b-4b56-a2c7-f8f74bc9b413
 
 [下载（720p）](video/看图例题-延迟丢包线路.mp4) · [高清版 1080p](video/高清版/看图例题-1080p.mp4) · [字幕](video/看图例题-延迟丢包线路.srt) · 图文：[第 10 章 看图例题](docs/10-看图例题.md)
 
@@ -61,7 +61,7 @@ https://github.com/user-attachments/assets/a60ccc24-729f-4738-b72b-48d8daf427f7
 | 2:21 | 第 3 节 · 手机速览：iPhone 小火箭、安卓 FlClash（备选）；完整演示看 ⑤⑥ | [第 5 章 5.4–5.5](docs/05-导入订阅与切换节点.md#54-安卓v2rayng--flclash--clash-meta-for-android) |
 | 3:42 | 第 4 节 · 防骗和新手学习路线 | [第 8 章](docs/08-安全与防骗.md) |
 
-https://github.com/user-attachments/assets/5423e72a-ac44-4ada-bb59-c78f69d89251
+https://github.com/user-attachments/assets/465da2a8-5398-4e0a-aca0-a573178e7982
 
 [下载（720p）](video/动手篇-装客户端和防骗.mp4) · [高清版 1080p](video/高清版/动手篇-1080p.mp4) · [字幕](video/动手篇-装客户端和防骗.srt)
 
@@ -69,7 +69,7 @@ https://github.com/user-attachments/assets/5423e72a-ac44-4ada-bb59-c78f69d89251
 
 从下载讲起：外区 Apple ID 只在 App Store 登录 → 复制订阅链接 → 右上角“+”选 Subscribe 粘贴 → 连通性测试选节点 → 全局路由保持“配置” → 打开开关、允许 VPN 配置 → 设置里“延迟测试方法”“服务器订阅·打开时更新”怎么用 → 连不上怎么查。视频里的订阅链接是假的示例。
 
-https://github.com/user-attachments/assets/9406455d-58d9-4feb-a46c-e72c1c8fcaf9
+https://github.com/user-attachments/assets/093c3db3-a554-4412-b228-3ee7b4f51768
 
 [下载（720p）](video/苹果篇-小火箭实操.mp4) · [高清版 1080p](video/高清版/苹果篇-1080p.mp4) · [字幕](video/苹果篇-小火箭实操.srt) · 图文：[第 5 章 5.5](docs/05-导入订阅与切换节点.md#55-iphoneshadowrocket小火箭)
 
@@ -77,7 +77,7 @@ https://github.com/user-attachments/assets/9406455d-58d9-4feb-a46c-e72c1c8fcaf9
 
 从 GitHub 发布页下载 apk（选 arm64-v8a 或 universal）→ 复制“通用 / V2Ray 订阅”→ 侧边菜单“订阅分组”→“+”粘贴、对勾保存 → 右上角三个点“更新订阅”“测试真连接延迟” → 右下角圆形按钮连接 → 路由默认“绕过大陆”、自动更新、分应用代理、省电设置 → 连不上怎么查。视频里的订阅链接是假的示例。
 
-https://github.com/user-attachments/assets/84948867-0725-40eb-83ae-14f324a866d3
+https://github.com/user-attachments/assets/07a0dad5-0800-46b5-af22-d604ee7a958c
 
 [下载（720p）](video/安卓篇-v2rayNG实操.mp4) · [高清版 1080p](video/高清版/安卓篇-1080p.mp4) · [字幕](video/安卓篇-v2rayNG实操.srt) · 图文：[第 5 章 5.4](docs/05-导入订阅与切换节点.md#54-安卓v2rayng--flclash--clash-meta-for-android)
 
