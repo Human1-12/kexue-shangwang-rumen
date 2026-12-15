@@ -38,7 +38,7 @@ https://github.com/user-attachments/assets/2e3314a9-b45d-4da8-83c2-4c62d82a6747
 | 2:38 | 第 3 节 · 机场、订阅和线路（直连 / 中转 / 专线） | [第 2 章](docs/02-机场是什么.md) |
 | 4:29 | 第 4 节 · 怎么选机场、三步上手 | [第 3 章](docs/03-怎么选机场.md) |
 
-https://github.com/user-attachments/assets/b86025cd-b3aa-4114-9c19-2435f4cf1bc4
+https://github.com/user-attachments/assets/36471775-1a2d-420b-b001-efa68ab26e20
 
 [下载（720p）](video/看懂篇-原理和怎么选.mp4) · [高清版 1080p](video/高清版/看懂篇-1080p.mp4) · [字幕](video/看懂篇-原理和怎么选.srt)
 
